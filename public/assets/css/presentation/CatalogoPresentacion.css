@@ -1,0 +1,24 @@
+/* Ajustes de la vista de catálogo Blade: presentación, filtros y rejilla. */
+.p-layout{display:grid;grid-template-columns:minmax(220px,260px) minmax(0,1fr);gap:22px;align-items:start;margin:12px 0 42px}
+.p-filter{position:sticky;top:92px;padding:22px;border:1px solid var(--line);border-radius:24px;background:#fff}
+.p-filter h3{margin:0 0 18px;font-size:20px;font-weight:600}
+.p-filter h4{margin:18px 0 8px;font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.p-cat{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:12px;color:var(--ink);font-size:13px;text-decoration:none}
+.p-cat:hover,.p-cat.on{background:var(--sage);color:var(--olive)}
+.p-cat span{color:var(--muted);font-variant-numeric:tabular-nums}
+.p-filter input[type=range]{display:block;width:100%;accent-color:var(--olive)}
+.p-tools{display:flex;align-items:center;gap:12px}
+.p-search{display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:50px;padding:0 14px;border-radius:999px;background:#fff}
+.p-search .p-circle{width:32px;height:32px}
+.p-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;font:inherit}
+.p-select{min-height:50px;max-width:100%;padding:0 38px 0 16px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:600 13px var(--display)}
+.p-count{margin:16px 4px 12px;color:var(--muted);font-size:13px}
+.p-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-grid.three .p-prod{min-width:0}
+.p-note{margin-top:18px;padding:14px;border-radius:16px;background:var(--bg);color:var(--muted);font-size:12px}
+.p-note strong{display:block;margin-bottom:3px;color:var(--ink)}
+.p-layout .p-muted[style*="text-align:center"]{margin-top:24px}
+@media(max-width:1100px){.p-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.p-layout{grid-template-columns:1fr}.p-filter{position:static}.p-filter h3{margin-bottom:10px}}
+@media(max-width:620px){.p-tools{align-items:stretch;flex-direction:column}.p-search{flex:none}.p-select{width:100%}.p-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.p-grid.three{grid-template-columns:1fr}}

@@ -1,194 +1,51 @@
-```sql
--- =============================================================================
--- PANIA - DATABASE SEEDS
--- Descripción: Datos iniciales del sistema
--- Motor: MySQL
--- =============================================================================
+-- Datos iniciales de productos para el esquema PANIA.
+-- Este archivo NO selecciona ni crea una base de datos. Antes de ejecutarlo,
+-- el operador debe seleccionar explícitamente una base de pruebas preparada.
+-- Requiere las categorías "Panadería" y la unidad "Unidad".
+-- Las rutas de imagen son relativas a public/.
 
-USE pania_db;
+SET NAMES utf8mb4;
 
--- =============================================================================
--- 1. ROLES
--- =============================================================================
+-- Catálogos de referencia que ya formaban parte de este archivo.
+INSERT IGNORE INTO roles (nombre, descripcion) VALUES
+  ('admin', 'Administrador del sistema'),
+  ('empleado', 'Personal de la panadería'),
+  ('cliente', 'Cliente registrado');
 
-INSERT INTO roles (nombre, descripcion) VALUES
-('Administrador', 'Configuración y administración general, consulta de información y reportes'),
-('Panadero', 'Consulta de recetas, gestión de producción y registros operativos autorizados'),
-('Cajero', 'Registro de ventas y operaciones de caja autorizadas');
+INSERT IGNORE INTO categorias (nombre, descripcion) VALUES
+  ('Panadería', 'Panes frescos del día'),
+  ('Pasteles', 'Pasteles y tortas'),
+  ('Galletas', 'Galletas artesanales'),
+  ('Bebidas', 'Café, té y bebidas frías'),
+  ('Salados', 'Empanadas y pasabocas');
 
--- =============================================================================
--- 2. PERMISOS
--- =============================================================================
-
-INSERT INTO permisos (codigo, modulo, descripcion) VALUES
-('usuarios.gestionar', 'usuarios', 'Registrar, editar, activar/desactivar usuarios y asignar roles'),
-('productos.gestionar', 'productos', 'Registrar y actualizar productos y categorías'),
-('productos.consultar', 'productos', 'Consultar el catálogo de productos'),
-('materias_primas.gestionar', 'inventario', 'Registrar y actualizar materias primas'),
-('proveedores.gestionar', 'inventario', 'Registrar y actualizar proveedores'),
-('inventario.consultar', 'inventario', 'Consultar existencias'),
-('inventario.entradas', 'inventario', 'Registrar entradas de inventario'),
-('inventario.salidas', 'inventario', 'Registrar salidas de inventario'),
-('inventario.minimos', 'inventario', 'Configurar existencias mínimas'),
-('recetas.consultar', 'produccion', 'Consultar recetas'),
-('recetas.gestionar', 'produccion', 'Registrar y actualizar recetas'),
-('produccion.gestionar', 'produccion', 'Crear órdenes de producción'),
-('produccion.ejecutar', 'produccion', 'Ejecutar órdenes y registrar lotes'),
-('ventas.registrar', 'ventas', 'Registrar ventas y medios de pago'),
-('ventas.consultar', 'ventas', 'Consultar historial de ventas'),
-('desperdicios.registrar', 'desperdicios', 'Registrar desperdicios'),
-('vencimientos.consultar', 'desperdicios', 'Consultar vencimientos'),
-('compras.gestionar', 'compras', 'Registrar compras y recepciones'),
-('costos.consultar', 'compras', 'Consultar costos de materias primas y producción'),
-('caja.operar', 'caja', 'Abrir y cerrar caja'),
-('caja.historial', 'caja', 'Consultar historial de caja'),
-('dashboard.ver', 'reportes', 'Ver el dashboard'),
-('reportes.consultar', 'reportes', 'Consultar reportes por fechas'),
-('reportes.exportar', 'reportes', 'Exportar reportes a PDF y Excel'),
-('analitica.ver', 'analitica', 'Ver analítica de ventas y Power BI'),
-('recomendaciones.ver', 'analitica', 'Ver recomendaciones de producción');
-
--- =============================================================================
--- 3. ASIGNACIÓN DE PERMISOS
--- =============================================================================
-
--- Administrador: todos los permisos
-
-INSERT INTO rol_permisos (rol_id, permiso_id)
-SELECT r.id, p.id
-FROM roles r
-CROSS JOIN permisos p
-WHERE r.nombre = 'Administrador';
-
--- Panadero
-
-INSERT INTO rol_permisos (rol_id, permiso_id)
-SELECT r.id, p.id
-FROM roles r
-JOIN permisos p ON p.codigo IN (
-'productos.consultar',
-'inventario.consultar',
-'inventario.salidas',
-'recetas.consultar',
-'recetas.gestionar',
-'produccion.gestionar',
-'produccion.ejecutar',
-'desperdicios.registrar',
-'vencimientos.consultar',
-'recomendaciones.ver'
-)
-WHERE r.nombre = 'Panadero';
-
--- Cajero
-
-INSERT INTO rol_permisos (rol_id, permiso_id)
-SELECT r.id, p.id
-FROM roles r
-JOIN permisos p ON p.codigo IN (
-'productos.consultar',
-'ventas.registrar',
-'ventas.consultar',
-'caja.operar'
-)
-WHERE r.nombre = 'Cajero';
-
--- =============================================================================
--- 4. UNIDADES DE MEDIDA
--- =============================================================================
-
-INSERT INTO unidades_medida (nombre, abreviatura) VALUES
-('Unidad', 'und'),
-('Kilogramo', 'kg'),
-('Gramo', 'g'),
-('Libra', 'lb'),
-('Litro', 'l'),
-('Mililitro', 'ml');
-
--- =============================================================================
--- 5. CATEGORÍAS
--- =============================================================================
-
-INSERT INTO categorias (nombre, descripcion) VALUES
-('Pan', 'Pan elaborado en la panadería'),
-('Bebidas', 'Bebidas calientes y otras bebidas'),
-('Productos de reventa', 'Productos adquiridos a terceros para su venta');
-
--- =============================================================================
--- 6. MEDIOS DE PAGO
--- =============================================================================
-
-INSERT INTO medios_pago (nombre) VALUES
-('Efectivo'),
-('Tarjeta'),
-('Transferencia');
-
--- =============================================================================
--- 7. CAJAS
--- =============================================================================
-
-INSERT INTO cajas (nombre) VALUES
-('Caja principal');
-
--- =============================================================================
--- 8. MOTIVOS DE DESPERDICIO
--- =============================================================================
-
-INSERT INTO motivos_desperdicio (nombre) VALUES
-('Demanda inferior a la esperada'),
-('Producción superior a la necesaria'),
-('Producto vencido'),
-('Producto dañado'),
-('Error en la producción'),
-('Otro');
-
--- =============================================================================
--- 9. PRODUCTOS INICIALES
--- =============================================================================
+INSERT IGNORE INTO unidades_medida (nombre, abreviatura) VALUES
+  ('Unidad', 'und'),
+  ('Kilogramo', 'kg'),
+  ('Gramo', 'g');
 
 INSERT INTO productos (
-nombre,
-categoria_id,
-origen,
-unidad_id,
-precio_venta,
-disponible
-)
-SELECT
-n.nombre,
-c.id,
-'ELABORADO',
-u.id,
-0,
-0
-FROM (
-SELECT 'Pan blandito' AS nombre, 'Pan' AS cat
-UNION ALL SELECT 'Pan rollo', 'Pan'
-UNION ALL SELECT 'Pan coco', 'Pan'
-UNION ALL SELECT 'Pan de queso', 'Pan'
-UNION ALL SELECT 'Pan coco miel', 'Pan'
-UNION ALL SELECT 'Pan hawaiano', 'Pan'
-UNION ALL SELECT 'Tinto', 'Bebidas'
-UNION ALL SELECT 'Café con leche', 'Bebidas'
-UNION ALL SELECT 'Aromática', 'Bebidas'
-) n
-JOIN categorias c ON c.nombre = n.cat
-JOIN unidades_medida u ON u.abreviatura = 'und';
+  nombre, descripcion, imagen, categoria_id, origen, unidad_id,
+  precio_venta, stock_actual, stock_minimo, disponible, activo
+) VALUES
+  ('Pan Queso Grande', 'Pan grande relleno de queso fresco.', 'assets/images/products/pan-queso-grande.jpg', (SELECT id FROM categorias WHERE nombre = 'Panadería'), 'ELABORADO', (SELECT id FROM unidades_medida WHERE nombre = 'Unidad'), 8000.00, 30.000, 5.000, 1, 1),
+  ('Pan Grande de Coco Miel', 'Pan grande dulce con coco y miel.', 'assets/images/products/pan-grande-coco-miel.jpg', (SELECT id FROM categorias WHERE nombre = 'Panadería'), 'ELABORADO', (SELECT id FROM unidades_medida WHERE nombre = 'Unidad'), 8500.00, 30.000, 5.000, 1, 1),
+  ('Pan Hawaiano Grande', 'Pan grande especial con piña y queso.', 'assets/images/products/pan-hawaiano-grande.jpg', (SELECT id FROM categorias WHERE nombre = 'Panadería'), 'ELABORADO', (SELECT id FROM unidades_medida WHERE nombre = 'Unidad'), 8500.00, 30.000, 5.000, 1, 1),
+  ('Pan de Coco Pequeño', 'Pan tradicional pequeño con coco rallado.', 'assets/images/products/pan-coco-pequeno.jpg', (SELECT id FROM categorias WHERE nombre = 'Panadería'), 'ELABORADO', (SELECT id FROM unidades_medida WHERE nombre = 'Unidad'), 1000.00, 50.000, 10.000, 1, 1),
+  ('Pan Rollo', 'Pan rollo tradicional suave y dorado.', 'assets/images/products/pan-rollo.jpg', (SELECT id FROM categorias WHERE nombre = 'Panadería'), 'ELABORADO', (SELECT id FROM unidades_medida WHERE nombre = 'Unidad'), 800.00, 60.000, 10.000, 1, 1),
+  ('Pan Blandito', 'Pan blandito fresco de consumo diario.', 'assets/images/products/pan-blandito.jpg', (SELECT id FROM categorias WHERE nombre = 'Panadería'), 'ELABORADO', (SELECT id FROM unidades_medida WHERE nombre = 'Unidad'), 800.00, 60.000, 10.000, 1, 1),
+  ('Pan Hojaldrado', 'Pan de masa hojaldrada crocante.', 'assets/images/products/pan-hojaldrado.jpg', (SELECT id FROM categorias WHERE nombre = 'Panadería'), 'ELABORADO', (SELECT id FROM unidades_medida WHERE nombre = 'Unidad'), 1200.00, 50.000, 10.000, 1, 1),
+  ('Pan Calentano', 'Pan calentano tradicional.', 'assets/images/products/pan-calentano.jpg', (SELECT id FROM categorias WHERE nombre = 'Panadería'), 'ELABORADO', (SELECT id FROM unidades_medida WHERE nombre = 'Unidad'), 1000.00, 50.000, 10.000, 1, 1),
+  ('Roscón', 'Roscón tradicional relleno.', 'assets/images/products/roscon.jpg', (SELECT id FROM categorias WHERE nombre = 'Panadería'), 'ELABORADO', (SELECT id FROM unidades_medida WHERE nombre = 'Unidad'), 1500.00, 40.000, 8.000, 1, 1),
+  ('Pera', 'Pan dulce tradicional tipo pera.', 'assets/images/products/pera.jpg', (SELECT id FROM categorias WHERE nombre = 'Panadería'), 'ELABORADO', (SELECT id FROM unidades_medida WHERE nombre = 'Unidad'), 1500.00, 40.000, 8.000, 1, 1)
+ON DUPLICATE KEY UPDATE
+  descripcion = VALUES(descripcion),
+  imagen = VALUES(imagen),
+  categoria_id = VALUES(categoria_id),
+  origen = VALUES(origen),
+  unidad_id = VALUES(unidad_id),
+  precio_venta = VALUES(precio_venta),
+  stock_minimo = VALUES(stock_minimo),
+  disponible = VALUES(disponible),
+  activo = VALUES(activo);
 
--- =============================================================================
--- 10. MATERIAS PRIMAS INICIALES
--- =============================================================================
-
-INSERT INTO materias_primas (nombre, unidad_id)
-SELECT
-n.nombre,
-u.id
-FROM (
-SELECT 'Harina de trigo' AS nombre
-UNION ALL SELECT 'Azúcar'
-) n
-JOIN unidades_medida u ON u.abreviatura = 'kg';
-
--- =============================================================================
--- FIN DE LOS DATOS INICIALES
--- =============================================================================
-```

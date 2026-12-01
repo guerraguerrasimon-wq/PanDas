@@ -26,14 +26,44 @@ class User extends Authenticatable
         'ultimo_acceso',
     ];
 
-    protected $hidden = [
-        'password_hash',
-        'remember_token',
-    ];
+    protected $hidden = ['password_hash'];
+
+    /**
+     * La columna de contraseña de usuarios tiene un nombre propio en PANIA.
+     * Laravel usa este nombre al validar y rehashear credenciales.
+     */
+    public function getAuthPasswordName(): string
+    {
+        return 'password_hash';
+    }
 
     public function getAuthPassword()
     {
         return $this->password_hash;
+    }
+
+    // La tabla usuarios no tiene remember_token
+    public function getRememberTokenName()
+    {
+        return '';
+    }
+
+    public function getNameAttribute()
+    {
+        return trim($this->nombres . ' ' . $this->apellidos);
+    }
+
+    public function isAdmin(): bool
+    {
+        if ((int) $this->rol_id === 1) {
+            return true;
+        }
+
+        $roleName = \Illuminate\Support\Facades\DB::table('roles')
+            ->where('id', $this->rol_id)
+            ->value('nombre');
+
+        return str_contains(strtolower((string) $roleName), 'admin');
     }
 
     public function favorites()
@@ -43,7 +73,7 @@ class User extends Authenticatable
 
     public function cartItems()
     {
-        return $this->hasMany(Cart::class, 'usuario_id');
+        return $this->hasMany(Carrito::class, 'usuario_id');
     }
 
     public function orders()

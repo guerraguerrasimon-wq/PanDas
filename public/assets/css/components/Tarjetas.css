@@ -1,0 +1,33 @@
+/* DAS Panadería · tarjetas de producto y chips */
+.chip{position:absolute;top:10px;left:10px;z-index:1;background:#fff;color:var(--ink);font-size:12px;font-weight:600;padding:6px 13px;border-radius:999px}
+.product{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:10px 10px 18px;transition:transform .25s,box-shadow .25s}
+.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.product:hover .thumb img{transform:scale(1.05)}
+.product .thumb{aspect-ratio:4/3.3;border-radius:16px}
+.product h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:14px 8px 3px}
+.product .meta{font-size:13px;color:var(--muted);margin:0 8px 16px}
+.product-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+@media(prefers-reduced-motion:reduce){
+  .btn,.product,.go{transition:none}
+}
+.thumb .fav{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--olive);cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.thumb .fav svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.thumb .fav:hover{transform:scale(1.1)}
+.thumb .fav.on{background:var(--olive);color:#fff}
+.thumb .fav.on svg{fill:currentColor}
+
+/* Tarjetas de producto en catálogo/dashboard cliente (.prod / .pic) y miniaturas en listas */
+.prod{position:relative;display:flex;flex-direction:column;gap:10px;padding:10px 10px 16px;border-radius:22px;background:#fff;transition:transform .25s,box-shadow .25s}
+.prod:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.prod .pic{position:relative;aspect-ratio:3/2;width:100%;overflow:hidden;border-radius:16px;background:var(--sage);display:grid;place-items:center;color:var(--olive)}
+.prod .pic img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .4s ease}
+.prod:hover .pic img{transform:scale(1.04)}
+.prod .pic .ico{width:38px;height:38px;opacity:.5}
+.prod .pic .tag{position:absolute;left:10px;bottom:10px;z-index:1;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink);font-size:11.5px;font-weight:700;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.prod .heart{position:absolute;top:18px;right:18px;z-index:2;margin:0}
+.prod h3{margin:2px 6px 0;font-size:16.5px;font-weight:600}
+.prod>p{margin:0 6px;min-height:36px;color:var(--muted);font-size:13px;line-height:1.45}
+.prod .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 6px 0}
+.prod .foot strong{font-size:18px;letter-spacing:-.02em;color:var(--olive)}
+.list .row .thumb{flex:none;width:72px;height:72px;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--sage);display:grid;place-items:center;color:var(--olive)}
+.list .row .thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}

@@ -1,0 +1,41 @@
+/* DAS Panadería · CatalogoCliente.css — Catálogo completo con búsqueda, categorías, orden y filtros.  Va DESPUÉS de DashboardCliente.css.
+   Estructura: <div class="cat-barra"><div class="cat-fila"><label class="cat-buscar"><svg/><input type="search"></label>
+                 <button class="cat-boton" aria-expanded="false"><svg/>Filtros <span class="cat-punto">2</span></button></div>
+               <div class="chips"><button class="fchip" aria-pressed="true">Todos</button>…</div></div>
+               <div class="cat-meta"><p class="cat-conteo">10 productos</p><label class="cat-orden"><select>…</select></label></div>
+               <div class="grid-app"> …pcard… </div>   |   <div class="cat-vacio">…</div>
+   Contenido de la ventana de filtros: <section class="filtro-grupo"><h3>Preferencias</h3><label class="filtro-opcion"><input type="checkbox"><span>Masa madre</span></label></section> */
+
+.cat-barra{position:sticky;top:76px;z-index:20;display:grid;gap:10px;margin:0 -16px;padding:14px 16px 4px;background:rgba(244,243,236,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cat-fila{display:flex;gap:10px}
+.cat-buscar{display:flex;align-items:center;flex:1;gap:12px;height:54px;padding:0 20px;border-radius:999px;background:#fff;color:var(--muted);transition:box-shadow .2s}
+.cat-buscar:focus-within{box-shadow:0 0 0 3px rgba(85,102,58,.28)}
+.cat-buscar svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.cat-buscar input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--ink);font:16px var(--display)}
+.cat-boton{position:relative;display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:600 14px var(--display);cursor:pointer;transition:background .2s}
+.cat-boton:hover{background:var(--sage)}
+.cat-boton svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.cat-punto{display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--olive);color:#fff;font-size:11px;font-weight:700}
+.cat-punto:empty{display:none}
+.cat-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 4px 14px}
+.cat-conteo{margin:0;color:var(--muted);font-size:14px}
+.cat-orden select{height:42px;padding:0 36px 0 16px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:600 13.5px var(--display);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 18px,calc(100% - 13px) 18px;background-size:5px 5px;background-repeat:no-repeat}
+.cat-orden select:focus-visible{box-shadow:0 0 0 3px rgba(85,102,58,.28)}
+.cat-vacio{display:grid;justify-items:center;gap:8px;padding:52px 20px;border-radius:28px;background:#fff;text-align:center}
+.cat-vacio h3{margin:0;font-size:20px;font-weight:600}
+.cat-vacio p{margin:0 0 8px;color:var(--muted)}
+
+/* Ventana de filtros */
+.filtro-grupo{display:grid;gap:4px;margin:0 0 18px}
+.filtro-grupo h3{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.filtro-opcion{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;background:#fff;font-size:15px;cursor:pointer;transition:background .2s}
+.filtro-opcion:hover{background:var(--sage)}
+.filtro-opcion input{appearance:none;-webkit-appearance:none;flex:none;display:grid;place-items:center;width:22px;height:22px;margin:0;border:1.5px solid #c8ccb9;border-radius:7px;background:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+.filtro-opcion input:checked{border-color:var(--olive);background:var(--olive)}
+.filtro-opcion input:checked:after{content:"✓";color:#fff;font-size:13px;line-height:1}
+.filtro-precio{display:grid;gap:8px;padding:14px 16px;border-radius:18px;background:#fff}
+.filtro-precio input[type=range]{width:100%;accent-color:var(--olive)}
+.filtro-precio output{font-weight:700}
+.filtro-acciones{display:flex;gap:10px;justify-content:space-between;margin-top:6px}
+@media(max-width:960px){.cat-barra{top:68px}}
+@media(max-width:560px){.cat-boton span.texto{display:none}.cat-boton{padding:0 18px}}

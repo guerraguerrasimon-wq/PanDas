@@ -1,0 +1,12 @@
+/* DAS Panadería · NosotrosPresentacion.css (reutiliza las piezas de Inicio: .trio, .stat-card, .note-card) */
+.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.value{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:24px;background:#fff}
+.value .note-ico{margin-bottom:14px}
+.value h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.value p{font-size:14.5px;color:var(--muted);line-height:1.55}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.story-photo{min-height:440px;border-radius:28px}
+.story-photo img{position:absolute;inset:0;height:100%}
+.story-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:48px;border-radius:28px;background:var(--beige)}
+.story-card h2{font-size:clamp(28px,3.4vw,42px);font-weight:500;letter-spacing:-.03em;line-height:1.08}
+.story-card p{font-size:15.5px;line-height:1.7;color:#5a5f52;max-width:480px}

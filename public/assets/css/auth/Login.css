@@ -1,0 +1,100 @@
+/* DAS Panadería · Login.css
+   BASE DE AUTENTICACIÓN: estructura, campos, ojito, medidor de contraseña y botón.
+   Lo cargan Login, Registro y Recuperar contraseña (cada uno suma además su propio archivo). */
+
+.auth-pagina{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;min-height:100vh;min-height:100dvh;padding:14px;background:var(--bg)}
+.auth-pagina.panel-derecha .auth-panel{order:2}
+
+/* ---------- Panel con imagen ---------- */
+.auth-panel{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100dvh - 28px);overflow:hidden;isolation:isolate;border-radius:28px;color:#f1eee7;background:radial-gradient(120% 80% at 50% 0%,#7a8c55 0%,#2b3022 62%)}
+.auth-panel-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.auth-panel:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.08) 38%,rgba(20,24,16,.82))}
+.auth-panel-contenido{width:100%;max-width:520px;margin:0 auto;padding:44px 40px;text-align:center}
+.auth-marca{display:inline-flex;flex-direction:column;margin-bottom:20px;color:#fff;line-height:1;text-decoration:none}
+.auth-marca strong{font-size:48px;font-weight:800;letter-spacing:-.045em}
+.auth-marca small{margin-top:3px;font-size:9px;font-weight:700;letter-spacing:.24em}
+.auth-panel h2{margin:0 0 12px;font-size:clamp(34px,3.8vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.04}
+.auth-panel p{margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.8)}
+.auth-lista{display:grid;gap:8px;margin:24px 0 0;padding:0;list-style:none;text-align:left}
+.auth-lista li{padding:13px 16px;border-radius:16px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:15px;font-weight:600;color:rgba(255,255,255,.9)}
+.auth-lista li:before{content:"✓";margin-right:12px}
+
+/* ---------- Columna del formulario ---------- */
+.auth-principal{display:flex;flex-direction:column;min-width:0;padding:8px 28px 28px}
+.auth-volver{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;color:var(--olive);font-size:14px;font-weight:600;text-decoration:none}
+.auth-volver:hover{text-decoration:underline}
+.auth-banner{display:none}
+.auth-tarjeta{width:100%;max-width:500px;margin:auto;padding:12px 0}
+.auth-titulo{margin:0 0 8px;text-align:center;font-size:clamp(30px,3.2vw,42px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.auth-subtitulo{margin:0 0 24px;text-align:center;color:var(--muted);font-size:15px;line-height:1.5}
+
+/* ---------- Campos ---------- */
+.campo{display:block;margin:0 0 16px}
+.campo-etiqueta{display:block;margin:0 0 7px;font-size:13px;font-weight:700}
+.control{position:relative}
+.control input,.control select{width:100%;height:54px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:16px var(--display);outline:0;appearance:none;-webkit-appearance:none;transition:border-color .2s,box-shadow .2s}
+.control input::placeholder{color:var(--muted);opacity:.8}
+.control input:hover,.control select:hover{border-color:var(--muted)}
+.control input:focus,.control select:focus{border-color:var(--olive);box-shadow:0 0 0 4px rgba(85,102,58,.15)}
+.control-select:after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.control-select select{padding-right:44px;cursor:pointer}
+.control-select select:invalid{color:var(--muted)}
+.campo-invalido .control input,.campo-invalido .control select{border-color:var(--error)}
+.campo-invalido .control input:focus,.campo-invalido .control select:focus{box-shadow:0 0 0 4px rgba(179,38,30,.14)}
+.campo-valido .control input,.campo-valido .control select{border-color:var(--ok)}
+.campo-error{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:var(--error)}
+.campo-error:empty{display:none}
+.campo-ayuda{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* Ojito de la contraseña */
+.control.con-ojo input{padding-right:56px}
+.ojo{position:absolute;top:50%;right:6px;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;transform:translateY(-50%);transition:color .2s,background .2s}
+.ojo:hover{color:var(--ink);background:rgba(127,127,127,.12)}
+.ojo svg{display:block;width:21px;height:21px}
+.ojo .ojo-cerrado{display:none}
+.ojo[aria-pressed="true"] .ojo-abierto{display:none}
+.ojo[aria-pressed="true"] .ojo-cerrado{display:block}
+
+/* Medidor de contraseña: 3 barras que se llenan según el largo y la fortaleza */
+.medidor{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.medidor i{display:block;height:6px;border-radius:3px;background:var(--line);transition:background .25s}
+.medidor[data-nivel="bajo"] i:nth-child(1){background:var(--error)}
+.medidor[data-nivel="medio"] i:nth-child(-n+2){background:var(--warn)}
+.medidor[data-nivel="alto"] i{background:var(--ok)}
+.medidor-texto{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.medidor[data-nivel="bajo"] + .medidor-texto{color:var(--error)}
+.medidor[data-nivel="medio"] + .medidor-texto{color:var(--warn)}
+.medidor[data-nivel="alto"] + .medidor-texto{color:var(--ok)}
+
+/* ---------- Casilla, botón y pie ---------- */
+.casilla{display:flex;align-items:flex-start;gap:10px;margin:4px 0 6px;font-size:14px;line-height:1.5;cursor:pointer}
+.casilla input{appearance:none;-webkit-appearance:none;flex:none;display:grid;place-items:center;width:21px;height:21px;margin:1px 0 0;border:1.5px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+.casilla input:checked{border-color:var(--olive);background:var(--olive)}
+.casilla input:checked:after{content:"✓";color:#fff;font-size:13px;line-height:1}
+.casilla input:focus-visible{outline:3px solid rgba(85,102,58,.35);outline-offset:2px}
+.casilla a{color:var(--olive);font-weight:600}
+.fila-opciones{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 18px;font-size:14px}
+.enlace{color:var(--olive);font-weight:600;text-decoration:none}
+.enlace:hover{text-decoration:underline}
+.auth-boton{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:54px;margin-top:10px;border:0;border-radius:999px;background:var(--olive);color:#fff;font:600 15px var(--display);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.auth-boton:hover{background:var(--olive-2);transform:translateY(-1px)}
+.auth-boton:disabled{cursor:wait;opacity:.85;transform:none}
+.auth-boton.cargando .auth-boton-icono{display:none}
+.auth-boton.cargando:before{content:"";width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:auth-gira .7s linear infinite}
+@keyframes auth-gira{to{transform:rotate(360deg)}}
+.auth-pie{margin:22px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.auth-pie a{color:var(--olive);font-weight:700;text-decoration:none}
+.auth-pie a:hover{text-decoration:underline}
+
+/* ---------- Celular ---------- */
+@media(max-width:900px){
+  .auth-pagina{display:block;padding:0}
+  .auth-panel{display:none}
+  .auth-principal{min-height:100dvh;padding:12px 20px 32px}
+  .auth-banner{display:block;height:min(26vh,230px);margin:4px 0 20px;overflow:hidden;border-radius:24px;background:radial-gradient(120% 90% at 50% 0%,#7a8c55 0%,#2b3022 62%)}
+  .auth-banner img{width:100%;height:100%;object-fit:cover}
+  .auth-tarjeta{margin:0 auto;padding-top:0}
+  .control input,.control select{border-radius:999px;padding-left:22px}
+  .control-select select{padding-right:48px}
+  .control.con-ojo input{padding-right:58px}
+}

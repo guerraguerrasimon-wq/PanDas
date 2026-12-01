@@ -1,0 +1,23 @@
+/* DAS Panadería · ContactoPresentacion.css */
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:20px;align-items:start}
+.contact-form{padding:34px 36px;display:grid;gap:16px}
+.contact-form h2{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf-field{display:grid;gap:7px}
+.cf-field>span{font-size:13px;font-weight:700}
+.cf-field input,.cf-field select,.cf-field textarea{width:100%;border:1px solid transparent;border-radius:18px;background:var(--bg);padding:15px 18px;font:15px var(--display);color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s}
+.cf-field textarea{min-height:140px;resize:vertical}
+.cf-field input:focus,.cf-field select:focus,.cf-field textarea:focus{border-color:var(--olive);box-shadow:0 0 0 4px rgba(85,102,58,.14)}
+.cf-field.bad input,.cf-field.bad select,.cf-field.bad textarea{border-color:#b3261e}
+.cf-err{font-size:12.5px;color:#b3261e;min-height:0}
+.cf-err:empty{display:none}
+.cf-msg{font-size:14.5px;font-weight:600;color:var(--olive)}
+.cf-msg:empty{display:none}
+.contact-info{display:grid;gap:16px}
+.info-card{display:flex;gap:16px;align-items:flex-start;padding:24px 26px;border-radius:24px;background:#fff}
+.info-card .note-ico{flex:none}
+.info-card h3{font-size:17px;font-weight:600;margin-bottom:3px}
+.info-card p{font-size:14.5px;color:var(--muted);line-height:1.55}
+.info-card a{color:var(--olive);font-weight:600}
+@media(max-width:960px){.values{grid-template-columns:repeat(2,minmax(0,1fr))}.story,.contact{grid-template-columns:1fr}.story-card{padding:32px 28px}.story-photo{min-height:320px}.contact-form{padding:26px 22px}}
+@media(max-width:560px){.values,.cf-row{grid-template-columns:1fr}}

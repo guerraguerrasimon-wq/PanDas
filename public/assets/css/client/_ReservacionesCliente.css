@@ -1,0 +1,43 @@
+/* DAS Panadería · ReservacionesCliente.css — Reservaciones: próximas (hoy, mañana, otro día), anteriores y nueva reservación.
+   Va DESPUÉS de DashboardCliente.css.
+   Estructura: <section class="reserva-grupo"><h2 class="group-title">Hoy</h2>
+                 <article class="reserva-card [pasada]"><div class="reserva-fecha"><small>nov</small><b>12</b></div>
+                   <div class="reserva-datos"><b>10:30 · 4 personas</b><small>DAS Patio Bonito</small><p class="reserva-nota">…</p></div>
+                   <div class="reserva-lado"><span class="tag warn">Pendiente</span><div class="reserva-acciones">…</div></div></article></section>
+               Ventana "Nueva reservación": <div class="fechas chips">…</div> <div class="franjas"><button class="franja" aria-pressed="true">10:30</button><button class="franja llena" disabled>11:00</button></div> */
+
+.reservas-cabecera{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:22px 0 4px}
+.reservas-cabecera h1{margin:0;font-size:clamp(28px,4vw,42px);font-weight:600;letter-spacing:-.03em}
+.reservas-cabecera p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.reserva-grupo{display:grid;gap:12px}
+.reserva-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 20px;border-radius:26px;background:#fff;transition:box-shadow .2s}
+.reserva-card:hover{box-shadow:var(--shadow)}
+.reserva-fecha{display:grid;place-items:center;min-width:74px;padding:12px 10px;border-radius:20px;background:var(--sage);color:var(--olive);text-align:center}
+.reserva-fecha small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.reserva-fecha b{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.reserva-datos b{display:block;font-size:16px;font-weight:600}
+.reserva-datos small{display:block;margin-top:2px;color:var(--muted);font-size:13.5px}
+.reserva-nota{margin:8px 0 0;padding:7px 12px;border-radius:12px;background:var(--bg);color:#4b5144;font-size:13px}
+.reserva-lado{display:grid;justify-items:end;gap:10px}
+.reserva-acciones{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.reserva-acciones form{margin:0}
+.reserva-card.pasada{opacity:.72}
+.reserva-card.pasada .reserva-fecha{background:#ececdf;color:var(--muted)}
+.reserva-card.cancelada .reserva-datos b{text-decoration:line-through;color:var(--muted)}
+
+/* Ventana de nueva reservación */
+.fechas{margin:0 -2px}
+.franjas{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.franja{display:grid;place-items:center;min-height:46px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:600 14.5px var(--display);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.franja:hover:not(:disabled){background:var(--sage);transform:translateY(-1px)}
+.franja[aria-pressed="true"]{background:var(--olive);color:#fff}
+.franja.llena,.franja:disabled{background:#ececdf;color:#a3a698;text-decoration:line-through;cursor:not-allowed}
+.franja small{display:block;font-size:10.5px;font-weight:600;text-decoration:none;opacity:.7}
+.personas{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:20px;background:#fff}
+.personas b{font-size:15px}
+.reserva-resumen{display:grid;gap:4px;padding:14px 16px;border-radius:18px;background:var(--sage);color:var(--olive);font-size:14px;font-weight:600}
+.reserva-resumen small{color:#4b5144;font-weight:400}
+.reservas-vacio{display:grid;justify-items:center;gap:10px;padding:52px 20px;border-radius:28px;background:#fff;text-align:center}
+.reservas-vacio h3{margin:0;font-size:20px}
+.reservas-vacio p{margin:0 0 8px;max-width:340px;color:var(--muted)}
+@media(max-width:620px){.reserva-card{grid-template-columns:auto minmax(0,1fr)}.reserva-lado{grid-column:1/-1;grid-auto-flow:column;justify-content:space-between;align-items:center;justify-items:start}}

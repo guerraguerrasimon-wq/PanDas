@@ -1,0 +1,40 @@
+/* DAS Panadería · OfertasCliente.css — Ofertas: cupones disponibles y promociones de los próximos días.  Va DESPUÉS de DashboardCliente.css.
+   Estructura: <div class="oferta-activa"><span>Cupón aplicado: <b>PAN10</b></span><button>Quitar</button></div>
+               <div class="cupones-cliente"><article class="cupon-cliente"><div class="cupon-valor"><b>10%</b><small>panes</small></div>
+                  <div class="cupon-datos"><h3>…</h3><p>…</p><div class="cupon-pie"><code class="cupon-clave">PAN10</code><small>Hasta el 30 nov.</small></div><div class="cupon-botones">…</div></div></article></div>
+               <div class="semana"><button class="semana-dia" aria-pressed="true"><small>Mié</small><b>13</b></button>…</div>
+               <article class="promo-dia"><span class="promo-fecha">Miércoles 13 de noviembre</span><h3>…</h3><a class="btn …">…</a></article> */
+
+.oferta-activa{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 0;padding:14px 18px;border-radius:20px;background:var(--sage);color:var(--olive);font-size:14.5px}
+.oferta-activa button{border:0;background:none;color:var(--olive);font:700 13.5px var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cupones-cliente{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.cupon-cliente{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);border-radius:26px;background:#fff;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.cupon-cliente:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cupon-valor{position:relative;display:grid;place-content:center;justify-items:center;gap:2px;padding:20px 10px;background:var(--olive);color:#fff;text-align:center}
+.cupon-valor b{font-size:30px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.cupon-valor small{font-size:12px;font-weight:600;opacity:.85}
+.cupon-valor:after{content:"";position:absolute;top:0;right:-1px;bottom:0;width:12px;background:radial-gradient(circle at 12px 50%,transparent 0 6px,#fff 6.5px) 0 0/12px 20px repeat-y}
+.cupon-datos{display:grid;gap:8px;padding:18px 20px}
+.cupon-datos h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.cupon-datos p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.cupon-pie{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cupon-clave{padding:5px 12px;border:1.5px dashed var(--olive);border-radius:10px;background:var(--sage);color:var(--olive);font:700 13.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em}
+.cupon-pie small{color:var(--muted);font-size:12.5px}
+.cupon-botones{display:flex;flex-wrap:wrap;gap:8px}
+.cupon-botones form{margin:0}
+.cupon-botones .btn{padding:6px 6px 6px 16px;font-size:12px}
+.cupon-cliente.aplicado{box-shadow:inset 0 0 0 3px var(--olive)}
+
+.semana{display:flex;gap:10px;padding:2px 2px 10px;overflow-x:auto;scrollbar-width:none}
+.semana::-webkit-scrollbar{display:none}
+.semana-dia{display:grid;justify-items:center;gap:2px;flex:none;min-width:78px;padding:14px 12px;border:0;border-radius:22px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.semana-dia:hover{transform:translateY(-2px)}
+.semana-dia small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.semana-dia b{font-size:24px;font-weight:600;letter-spacing:-.03em}
+.semana-dia[aria-pressed="true"]{background:var(--olive);color:#fff}
+.semana-dia.hoy:not([aria-pressed="true"]){box-shadow:inset 0 0 0 2px var(--olive)}
+.promo-dia{display:grid;gap:10px;align-content:end;min-height:190px;padding:26px 28px;border-radius:28px;background:linear-gradient(135deg,var(--olive) 0%,#3d4a29 100%);color:#fff}
+.promo-fecha{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.promo-dia h3{margin:0;max-width:520px;font-size:clamp(22px,3vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.promo-dia .btn{justify-self:start}
+@media(max-width:420px){.cupon-cliente{grid-template-columns:92px minmax(0,1fr)}.cupon-valor b{font-size:26px}}

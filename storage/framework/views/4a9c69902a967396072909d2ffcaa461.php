@@ -1,0 +1,41 @@
+<?php
+  // Uso: @include('components.Icono', ['n' => 'home'])
+$paths = [
+    'home'=>'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+    'calendar'=>'M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',
+    'ticket'=>'M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v2M14 11v2M14 15v2',
+    'heart'=>'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+    'user'=>'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+    'bag'=>'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',
+    'search'=>'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',
+    'plus'=>'M12 5v14M5 12h14',
+    'arrow'=>'M5 12h14M13 6l6 6-6 6',
+    'chevron'=>'M9 6l6 6-6 6',
+    'pin'=>'M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+    'card'=>'M3 6h18v12H3zM3 10h18',
+    'receipt'=>'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+    'headset'=>'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z',
+    'bell'=>'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
+    'info'=>'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.01',
+    'shield'=>'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+    'doc'=>'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6',
+    'logout'=>'M10 4H5v16h5M15 8l4 4-4 4M19 12H9',
+    'trash'=>'M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13',
+    'check'=>'M5 12l5 5 9-10',
+    'x'=>'M6 6l12 12M18 6L6 18',
+    'coffee'=>'M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2',
+    'spark'=>'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',
+    'flame'=>'M12 21a6 6 0 0 0 6-6c0-4-3-5-3-9-3 2-4 4-4 6-1-1-2-2-2-4-2 2-3 4-3 7a6 6 0 0 0 6 6z',
+    'clock'=>'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+    'grid'=>'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+    'box'=>'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+    'chart'=>'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3',
+    'table'=>'M3 9l2-4h14l2 4zM6 9v10M18 9v10M4 14h16',
+    'cash'=>'M3 7h18v10H3zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+    'users'=>'M9 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20a7 7 0 0 1 14 0M16 5a3.5 3.5 0 0 1 0 7M18 14a7 7 0 0 1 4 6',
+    'bread'=>'M5 10a4 4 0 0 1 3-6h8a4 4 0 0 1 3 6v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z',
+    'menu'=>'M4 7h16M4 12h16M4 17h16',
+];
+?>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<?php echo e($paths[$n] ?? $paths['info']); ?>"/></svg>
+<?php /**PATH C:\Users\simon\PanDas_V2\resources\views\components\Icono.blade.php ENDPATH**/ ?>

@@ -10,6 +10,16 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        $rolAdminId = DB::table('roles')->where('id', 1)->value('id')
+            ?? DB::table('roles')->value('id');
+
+        $rolClienteId = DB::table('roles')->where('id', 2)->value('id')
+            ?? $rolAdminId;
+
+        if (! $rolAdminId || ! $rolClienteId) {
+            return;
+        }
+
         DB::table('usuarios')->insertOrIgnore([
             [
                 'nombre_usuario' => 'admin',
@@ -17,7 +27,7 @@ class UserSeeder extends Seeder
                 'apellidos' => 'DAS Panadería',
                 'correo' => 'admin@daspanaderia.com',
                 'password_hash' => Hash::make('Admin123*'),
-                'rol_id' => 1,
+                'rol_id' => $rolAdminId,
                 'activo' => 1,
                 'creado_en' => now(),
                 'actualizado_en' => now(),
@@ -28,7 +38,7 @@ class UserSeeder extends Seeder
                 'apellidos' => 'Torres',
                 'correo' => 'camila@correo.com',
                 'password_hash' => Hash::make('Cliente123*'),
-                'rol_id' => 2,
+                'rol_id' => $rolClienteId,
                 'activo' => 1,
                 'creado_en' => now(),
                 'actualizado_en' => now(),

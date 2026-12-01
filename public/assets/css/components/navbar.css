@@ -1,4 +1,4 @@
-/* DAS Panadería · encabezado, navegación y menú de cuenta */
+/* DAS Panadería · Navbar.css — encabezado, navegación y menú de cuenta */
 .site-header{position:sticky;top:0;z-index:40;background:rgba(244,243,236,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .header-in{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:84px}
 .brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:var(--olive)}

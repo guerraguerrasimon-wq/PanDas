@@ -173,7 +173,11 @@ function hideBroken(root = document) {
   $$("img", root).forEach(img => {
     if (img.dataset.watched) return;
     img.dataset.watched = "1";
-    const hide = () => { img.style.display = "none"; };
+    const hide = () => {
+      img.style.display = "none";
+      const container = img.closest(".img-slot, .p-photo, .pic, .thumb");
+      if (container) container.classList.add("image-fallback");
+    };
     if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) hide();
     else img.addEventListener("error", hide);
   });
