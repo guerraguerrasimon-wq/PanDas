@@ -10,21 +10,43 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?php echo e(asset('assets/css/variables.css')); ?>">
   <link rel="stylesheet" href="<?php echo e(asset('assets/css/global.css')); ?>">
+  <link rel="stylesheet" href="<?php echo e(asset('assets/css/client/_DashboardCliente.css')); ?>">
   <link rel="stylesheet" href="<?php echo e(asset('assets/css/components/Tarjetas.css')); ?>">
   <link rel="stylesheet" href="<?php echo e(asset('assets/css/components/_Modales.css')); ?>">
+  <?php ($clientPage = trim($__env->yieldContent('page'))); ?>
+  <?php ($clientStyles = [
+    'catalog' => '_CatalogoCliente.css',
+    'cart' => '_CarritoCliente.css',
+    'favorites' => '_FavoritosCliente.css',
+    'offers' => '_OfertasCliente.css',
+    'account' => '_CuentaCliente.css',
+    'orders' => '_PedidosCliente.css',
+    'reservations' => '_ReservacionesCliente.css',
+  ]); ?>
+  <?php if(isset($clientStyles[$clientPage])): ?>
+    <link rel="stylesheet" href="<?php echo e(asset('assets/css/client/'.$clientStyles[$clientPage])); ?>">
+  <?php endif; ?>
   <?php echo $__env->yieldPushContent('styles'); ?>
 </head>
-<body data-area="client" data-page="<?php echo $__env->yieldContent('page'); ?>">
+<body class="app" data-area="client" data-page="<?php echo $__env->yieldContent('page'); ?>">
   <?php echo $__env->make('components.Notificacion', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+
+  <?php echo $__env->make('components.NavbarCliente', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
   <main class="wrap page">
     <?php echo $__env->yieldContent('content'); ?>
   </main>
 
-  <?php echo $__env->make('components.NavbarCliente', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
   <?php echo $__env->make('components.ModalReservacion', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
-  <script src="<?php echo e(asset('assets/js/functionality/ui.js')); ?>" defer></script>
+  <?php ($clientScripts = [
+    'account' => '_CuentaCliente.js',
+    'cart' => '_CarritoCliente.js',
+    'favorites' => '_FavoritosCliente.js',
+  ]); ?>
+  <?php if(isset($clientScripts[$clientPage]) && file_exists(public_path('assets/js/Client/'.$clientScripts[$clientPage]))): ?>
+    <script src="<?php echo e(asset('assets/js/Client/'.$clientScripts[$clientPage])); ?>" defer></script>
+  <?php endif; ?>
   <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
 </html>

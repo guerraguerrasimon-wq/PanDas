@@ -15,19 +15,20 @@
 
 <?php $__env->startSection('content'); ?>
   
-  <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px">
-    <span class="circle" style="width:76px;height:76px;font-size:28px;font-weight:800;background:var(--sage);color:var(--olive-d)"><?php echo e(mb_strtoupper(mb_substr($user->nombres, 0, 1))); ?></span>
+  <div class="cuenta-perfil">
+    <span class="cuenta-avatar"><?php echo e(mb_strtoupper(mb_substr($user->nombres, 0, 1))); ?></span>
     <div>
-      <h1 style="font-size:26px"><?php echo e($user->nombres); ?> <?php echo e($user->apellidos); ?></h1>
+      <h1 class="cuenta-nombre"><?php echo e($user->nombres); ?> <?php echo e($user->apellidos); ?></h1>
+      <p class="cuenta-correo"><?php echo e($user->correo); ?></p>
       <button class="btn btn-soft mini" type="button" data-open="modal-perfil" style="margin-top:6px">Editar perfil</button>
     </div>
   </div>
 
   
-  <div class="bento" style="margin-bottom:26px">
-    <a class="tile" href="<?php echo e(route('orders.index')); ?>" style="background:#fff;color:var(--ink)"><?php echo $m('receipt'); ?><strong>Pedidos <?php if($pedidosActivos): ?><span class="tag warn"><?php echo e($pedidosActivos); ?> en curso</span><?php endif; ?></strong></a>
-    <button class="tile" type="button" data-open="modal-ayuda" style="background:#fff;border:0;font:inherit;text-align:left;cursor:pointer"><?php echo $m('headset'); ?><strong>Ayuda</strong></button>
-    <button class="tile" type="button" data-open="modal-pagos" style="background:#fff;color:var(--ink);border:0;font:inherit;text-align:left;cursor:pointer"><?php echo $m('card'); ?><strong>Métodos de pago</strong></button>
+  <div class="bento cuenta-accesos">
+    <a class="tile cuenta-acceso" href="<?php echo e(route('orders.index')); ?>" style="background:#fff;color:var(--ink)"><?php echo $m('receipt'); ?><strong>Pedidos <?php if($pedidosActivos): ?><span class="tag warn"><?php echo e($pedidosActivos); ?> en curso</span><?php endif; ?></strong></a>
+    <button class="tile cuenta-acceso" type="button" data-open="modal-ayuda" style="background:#fff;border:0;font:inherit;text-align:left;cursor:pointer"><?php echo $m('headset'); ?><strong>Ayuda</strong></button>
+    <button class="tile cuenta-acceso" type="button" data-open="modal-pagos" style="background:#fff;color:var(--ink);border:0;font:inherit;text-align:left;cursor:pointer"><?php echo $m('card'); ?><strong>Métodos de pago</strong></button>
   </div>
 
   <section>
@@ -69,7 +70,7 @@
   </section>
 
   
-  <div class="modal" id="modal-perfil" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-perfil" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Editar perfil</h2><button class="circle soft" data-close type="button" aria-label="Cerrar"><?php echo $m('x'); ?></button></div>
     <form action="<?php echo e(route('account.profile')); ?>" method="POST"><?php echo csrf_field(); ?> <?php echo method_field('PUT'); ?>
       <div class="two"><div class="field"><label>Nombre</label><input class="input" name="nombres" value="<?php echo e(old('nombres', $user->nombres)); ?>" required maxlength="80"></div>
@@ -80,7 +81,7 @@
     </form>
   </div></div>
 
-  <div class="modal" id="modal-direcciones" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-direcciones" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Direcciones</h2><button class="circle soft" data-close type="button" aria-label="Cerrar"><?php echo $m('x'); ?></button></div>
     <div class="list" style="margin-bottom:18px">
       <?php $__empty_1 = true; $__currentLoopData = $direcciones; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $d): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
@@ -99,7 +100,7 @@
     </form>
   </div></div>
 
-  <div class="modal" id="modal-pagos" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-pagos" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Métodos de pago</h2><button class="circle soft" data-close type="button" aria-label="Cerrar"><?php echo $m('x'); ?></button></div>
     <div class="list" style="margin-bottom:18px">
       <?php $__empty_1 = true; $__currentLoopData = $tarjetas; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $t): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
@@ -119,7 +120,7 @@
     </form>
   </div></div>
 
-  <div class="modal" id="modal-facturacion" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-facturacion" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Datos de facturación</h2><button class="circle soft" data-close type="button" aria-label="Cerrar"><?php echo $m('x'); ?></button></div>
     <form action="<?php echo e(route('account.billing')); ?>" method="POST"><?php echo csrf_field(); ?> <?php echo method_field('PUT'); ?>
       <div class="two"><div class="field"><label>Tipo de documento</label><select class="input" name="tipo_documento"><?php $__currentLoopData = ['CC','CE','NIT','Pasaporte']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $td): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option <?php if(($facturacion->tipo_documento ?? 'CC') === $td): echo 'selected'; endif; ?>><?php echo e($td); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></select></div>
@@ -131,7 +132,7 @@
     </form>
   </div></div>
 
-  <div class="modal" id="modal-notificaciones" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-notificaciones" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Notificaciones</h2><button class="circle soft" data-close type="button" aria-label="Cerrar"><?php echo $m('x'); ?></button></div>
     <form action="<?php echo e(route('account.notifications')); ?>" method="POST"><?php echo csrf_field(); ?> <?php echo method_field('PUT'); ?>
       <?php $__currentLoopData = ['notif_pedidos' => 'Estado de mis pedidos', 'notif_reservas' => 'Recordatorios de reservas', 'notif_ofertas' => 'Ofertas y lo recién horneado']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $campo => $label): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
@@ -142,20 +143,20 @@
     </form>
   </div></div>
 
-  <div class="modal" id="modal-ayuda" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-ayuda" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Ayuda</h2><button class="circle soft" data-close type="button" aria-label="Cerrar"><?php echo $m('x'); ?></button></div>
     <p>¿Algún problema con un pedido o una reserva? Escríbenos y te ayudamos.</p>
     <a class="btn btn-block" href="<?php echo e(route('contact.index')); ?>">Contactar a DAS</a>
   </div></div>
 
   <?php $__currentLoopData = $legales; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $k => [$titulo, $texto]): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-    <div class="modal" id="modal-<?php echo e($k); ?>" role="dialog" aria-modal="true"><div class="modal-box">
+    <div class="modal" hidden id="modal-<?php echo e($k); ?>" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
       <div class="modal-head"><h2><?php echo e($titulo); ?></h2><button class="circle soft" data-close type="button" aria-label="Cerrar"><?php echo $m('x'); ?></button></div>
       <p><?php echo e($texto); ?></p>
     </div></div>
   <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 
-  <div class="modal" id="modal-todas" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-todas" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Cerrar todas las sesiones</h2><button class="circle soft" data-close type="button" aria-label="Cerrar"><?php echo $m('x'); ?></button></div>
     <p class="page-sub">Cerraremos tu cuenta en todos los dispositivos menos en este. Confirma con tu contraseña.</p>
     <form action="<?php echo e(route('account.logoutAll')); ?>" method="POST"><?php echo csrf_field(); ?>

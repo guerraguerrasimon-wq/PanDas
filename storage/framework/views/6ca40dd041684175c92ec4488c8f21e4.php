@@ -12,9 +12,9 @@
     <div class="field"><label>Nombre</label><input class="input" name="nombre" required maxlength="120"></div>
     <div class="field"><label>Categoría</label><select class="input" name="categoria_id" required><?php $__currentLoopData = $categorias; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $c): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option value="<?php echo e($c->id); ?>"><?php echo e($c->nombre); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></select></div>
     <div class="field"><label>Unidad</label><select class="input" name="unidad_id" required><?php $__currentLoopData = $unidades; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $u): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option value="<?php echo e($u->id); ?>"><?php echo e($u->nombre); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></select></div>
-    <div class="field"><label>Precio de venta</label><input class="input" type="number" name="precio_venta" min="0" step="50" required></div>
-    <div class="field"><label>Stock inicial</label><input class="input" type="number" name="stock_actual" min="0" step="1" value="0"></div>
-    <div class="field"><label>Stock mínimo</label><input class="input" type="number" name="stock_minimo" min="0" step="1" value="5"></div>
+    <div class="field"><label>Precio de venta</label><input class="input" type="number" name="precio_venta" min="0" step="0.01" required></div>
+    <div class="field"><label>Stock inicial</label><input class="input" type="number" name="stock_actual" min="0" step="0.001" value="0"></div>
+    <div class="field"><label>Stock mínimo</label><input class="input" type="number" name="stock_minimo" min="0" step="0.001" value="5"></div>
     <div class="field wide"><label>Descripción</label><input class="input" name="descripcion" maxlength="255"></div>
     <div class="field wide"><label>Imagen (ruta dentro de public/, opcional)</label><input class="input" name="imagen" placeholder="assets/images/products/pan-blandito.jpg" maxlength="255"></div>
     <div class="field"><label>Código de barras</label><input class="input" name="codigo_barras" maxlength="50"></div>
@@ -41,6 +41,10 @@
     })->all();
 ?>
 <?php echo $__env->make('admin.components.TablaAdmin', ['columnas' => ['Producto', 'Categoría', 'Precio', 'Stock', 'Estado', ''], 'filas' => $filas, 'vacio' => 'Aún no hay productos.'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php if(method_exists($productos, 'links')): ?>
+  <?php echo e($productos->links()); ?>
+
+<?php endif; ?>
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('layouts.LayoutAdministrador', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Users\simon\PanDas_V2\resources\views\admin\pages\ProductosAdministrador.blade.php ENDPATH**/ ?>

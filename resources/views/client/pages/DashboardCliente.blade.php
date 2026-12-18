@@ -3,10 +3,6 @@
 @section('title', 'Inicio · DAS Panadería')
 @section('page', 'home')
 
-@push('styles')
-  <link rel="stylesheet" href="{{ asset('assets/css/client/_DashboardCliente.css') }}?v=2">
-@endpush
-
 @section('content')
   {{-- Dirección y carrito --}}
   <div class="topbar">

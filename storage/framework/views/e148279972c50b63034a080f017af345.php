@@ -5,7 +5,7 @@
 <?php $__env->startSection('page', 'egresos'); ?>
 
 <?php $__env->startSection('content'); ?>
-  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+  <div class="stats stats-3">
     <div class="stat"><span>Gastos del mes</span><strong><?php echo e($gastosMes === null ? 'No disponible' : '$'.number_format($gastosMes, 0, ',', '.')); ?></strong></div>
     <div class="stat"><span>Compras del mes</span><strong><?php echo e($comprasMes === null ? 'No disponible' : '$'.number_format($comprasMes, 0, ',', '.')); ?></strong></div>
     <div class="stat"><span>Total egresos</span><strong><?php echo e($gastosMes === null || $comprasMes === null ? 'No disponible' : '$'.number_format($gastosMes + $comprasMes, 0, ',', '.')); ?></strong></div>

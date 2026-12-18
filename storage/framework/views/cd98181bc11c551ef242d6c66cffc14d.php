@@ -14,7 +14,7 @@
     <small class="p-muted">Elaborado cada mañana, aquí en nuestro obrador.</small>
     </div>
     <div class="p-photo">
-    <img src="<?php echo e(asset('assets/images/presentation/hogaza-masa-madre.jpg')); ?>" alt="Hogaza de masa madre recién horneada" onerror="this.remove()">
+    <img src="<?php echo e(asset('assets/images/presentation/hogaza-masa-madre.jpg')); ?>" alt="Hogaza de masa madre recién horneada">
     <div class="p-float">
         <div><small>La firma de la casa</small><strong>Hogaza de masa madre</strong><div class="p-muted" style="font-size:12px">Corteza crujiente, interior de otro mundo.</div></div>
         <a class="p-circle" href="<?php echo e(route('catalog.index')); ?>" aria-label="Ver catálogo"><?php echo $__env->make('components.Icono', ['n' => 'arrow'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></a>
@@ -62,7 +62,7 @@
 </section>
 
 <section class="p-section p-split">
-    <div class="p-photo"><img src="<?php echo e(asset('assets/images/presentation/obrador.jpg')); ?>" alt="Manos amasando en el obrador" onerror="this.remove()"></div>
+    <div class="p-photo"><img src="<?php echo e(asset('assets/images/presentation/obrador.jpg')); ?>" alt="Manos amasando en el obrador"></div>
     <div class="p-card">
     <span class="p-eyebrow">Dentro de DAS</span>
     <h2>Manos a la masa.<br>Corazón en el barrio.</h2>

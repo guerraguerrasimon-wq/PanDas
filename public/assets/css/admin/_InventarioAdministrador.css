@@ -1,30 +1,4 @@
-/* DAS Panadería · InventarioAdministrador.css — Inventario de insumos y productos, con alertas de stock bajo.
-   Va DESPUÉS de DashboardAdministrador.css.
-   Estructura: <ul class="inv-alertas"><li class="adm-alerta-fila">…</li></ul>
-               <td><div class="stock bajo|medio|ok"><div class="stock-barra"><span style="width:18%"></span></div><span class="stock-texto">4 kg de 20 kg</span></div></td>
-               <ul class="inv-movimientos"><li><span class="mov entrada|salida">+12</span> … </li></ul> */
-
-.inv-resumen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.inv-alertas{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.stock{display:grid;gap:6px;min-width:150px}
-.stock-barra{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
-.stock-barra>span{display:block;height:100%;border-radius:4px;background:var(--ok);transition:width .5s ease}
-.stock.medio .stock-barra>span{background:var(--warn)}
-.stock.bajo .stock-barra>span{background:var(--error)}
-.stock-texto{font-size:12.5px;color:var(--muted)}
-.stock.bajo .stock-texto{color:var(--error);font-weight:700}
-.inv-unidad{padding:2px 8px;border-radius:8px;background:var(--bg);color:var(--muted);font-size:12px;font-weight:700}
-
-/* Historial de movimientos */
-.inv-movimientos{display:grid;margin:0;padding:0;list-style:none}
-.inv-movimientos li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.inv-movimientos li:last-child{border-bottom:0}
-.inv-movimientos .detalle{flex:1;min-width:0}
-.inv-movimientos .detalle small{display:block;color:var(--muted);font-size:12.5px}
-.mov{min-width:64px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
-.mov.entrada{background:var(--sage);color:var(--olive)}
-.mov.salida{background:#fbe4e2;color:var(--error)}
-.mov.ajuste{background:#f6ebd2;color:#8a5a12}
-.inv-ajuste{display:inline-flex;align-items:center;gap:6px}
-.inv-ajuste input{width:84px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:#fff;font:14px var(--display);text-align:right}
-@media(max-width:900px){.inv-resumen{grid-template-columns:1fr}}
+/* PANIA Admin - Inventario: estados de stock y ayudas de formulario */
+.admin-main .field optgroup{font-weight:700;color:var(--olive);background:#fff}
+.admin-main .t td small{display:block;color:var(--muted);font-size:12px}
+.admin-main .tag.warn{background:#f7edd7;color:#8a5a12}

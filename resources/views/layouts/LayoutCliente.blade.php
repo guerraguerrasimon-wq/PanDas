@@ -10,30 +10,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('assets/css/variables.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/global.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/client/_DashboardCliente.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/components/Tarjetas.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/components/_Modales.css') }}">
   @php($clientPage = trim($__env->yieldContent('page')))
-  @if($clientPage === 'cart')
-    <link rel="stylesheet" href="{{ asset('assets/css/client/_CarritoCliente.css') }}">
-  @elseif($clientPage === 'favorites')
-    <link rel="stylesheet" href="{{ asset('assets/css/client/_FavoritosCliente.css') }}">
+  @php($clientStyles = [
+    'catalog' => '_CatalogoCliente.css',
+    'cart' => '_CarritoCliente.css',
+    'favorites' => '_FavoritosCliente.css',
+    'offers' => '_OfertasCliente.css',
+    'account' => '_CuentaCliente.css',
+    'orders' => '_PedidosCliente.css',
+    'reservations' => '_ReservacionesCliente.css',
+  ])
+  @if(isset($clientStyles[$clientPage]))
+    <link rel="stylesheet" href="{{ asset('assets/css/client/'.$clientStyles[$clientPage]) }}">
   @endif
   @stack('styles')
 </head>
-<body data-area="client" data-page="@yield('page')">
+<body class="app" data-area="client" data-page="@yield('page')">
   @include('components.Notificacion')
+
+  @include('components.NavbarCliente')
 
   <main class="wrap page">
     @yield('content')
   </main>
 
-  @include('components.NavbarCliente')
   @include('components.ModalReservacion')
 
-  @if($clientPage === 'cart')
-    <script src="{{ asset('assets/js/Client/_CarritoCliente.js') }}" defer></script>
-  @elseif($clientPage === 'favorites')
-    <script src="{{ asset('assets/js/Client/_FavoritosCliente.js') }}" defer></script>
+  @php($clientScripts = [
+    'account' => '_CuentaCliente.js',
+    'cart' => '_CarritoCliente.js',
+    'favorites' => '_FavoritosCliente.js',
+  ])
+  @if(isset($clientScripts[$clientPage]) && file_exists(public_path('assets/js/Client/'.$clientScripts[$clientPage])))
+    <script src="{{ asset('assets/js/Client/'.$clientScripts[$clientPage]) }}" defer></script>
   @endif
   @stack('scripts')
 </body>

@@ -1,35 +1,9 @@
-/* DAS Panadería · ProductosAdministrador.css — Productos (lista, cuadrícula y formulario).  Va DESPUÉS de DashboardAdministrador.css.
-   Estructura: <div class="adm-filtros"> chips + <div class="adm-segmento"> (tabla | cuadrícula) </div>
-               <table class="adm-tabla"> … <img class="prod-foto"> … <label class="prod-interruptor"><input type="checkbox"><span></span></label>
-               <div class="prod-grid"><article class="prod-tarjeta"> … </article></div> */
+/* PANIA Admin - Productos: cellas de tabla y editor inline */
+.prod-celda{display:flex;align-items:center;gap:10px;min-width:220px}
+.prod-thumb{flex:none;width:44px;height:44px;border-radius:10px;background:#e4e8da;color:var(--olive);font:700 12px/1 var(--display);display:grid;place-items:center;object-fit:cover}
+.prod-celda span{font-weight:600;overflow-wrap:anywhere}
+.t-actions details > form .field{grid-column:auto}
 
-.prod-celda{display:flex;align-items:center;gap:14px;min-width:220px}
-.prod-foto{flex:none;width:52px;height:52px;border-radius:14px;background:var(--ph);object-fit:cover}
-.prod-nombre{font-weight:600}
-.prod-etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.prod-etiqueta{padding:3px 9px;border-radius:999px;background:var(--bg);color:var(--muted);font-size:11.5px;font-weight:700}
-.prod-precio{font-weight:600;font-variant-numeric:tabular-nums}
-.prod-precio s{display:block;color:var(--muted);font-size:12px;font-weight:400}
-
-/* Interruptor: producto disponible / agotado */
-.prod-interruptor{position:relative;display:inline-block;width:46px;height:26px;vertical-align:middle}
-.prod-interruptor input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.prod-interruptor span{position:absolute;inset:0;border-radius:999px;background:#cfd3c3;transition:background .25s;pointer-events:none}
-.prod-interruptor span:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s}
-.prod-interruptor input:checked + span{background:var(--olive)}
-.prod-interruptor input:checked + span:after{transform:translateX(20px)}
-.prod-interruptor input:focus-visible + span{outline:3px solid rgba(85,102,58,.5);outline-offset:2px}
-
-/* Vista de cuadrícula */
-.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.prod-tarjeta{display:flex;flex-direction:column;gap:12px;padding:10px 10px 18px;border-radius:24px;background:#fff;transition:transform .25s,box-shadow .25s}
-.prod-tarjeta:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.prod-tarjeta .prod-imagen{aspect-ratio:4/3;border-radius:16px;background:var(--ph);object-fit:cover;width:100%}
-.prod-tarjeta h3{margin:0 8px;font-size:16px;font-weight:600}
-.prod-tarjeta .prod-meta{margin:0 8px;color:var(--muted);font-size:13px}
-.prod-tarjeta-pie{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:auto 8px 0}
-
-/* Vista previa de la foto en el formulario */
-.prod-subida{display:grid;place-items:center;gap:8px;padding:22px;border:2px dashed var(--sage-2);border-radius:20px;background:#fff;color:var(--muted);font-size:14px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
-.prod-subida:hover{border-color:var(--olive);background:var(--sage)}
-.prod-subida img{width:100%;max-height:180px;border-radius:14px;object-fit:cover}
+@media (max-width:640px){
+  .t-actions details > form{position:relative;left:auto;right:auto;width:100%}
+}

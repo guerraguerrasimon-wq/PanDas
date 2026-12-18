@@ -1,27 +1,2 @@
-/* DAS Panadería · VentasAdministrador.css — Ingresos por periodo, productos más vendidos y métodos de pago.
-   Va DESPUÉS de DashboardAdministrador.css (reutiliza .adm-kpis, .adm-barras, .adm-dona y .adm-tabla).
-   Estructura: <div class="periodos"><button aria-pressed="true">Hoy</button>…</div>
-               <div class="ventas-grafico adm-tarjeta"> … <div class="adm-barras"> … </div></div>
-               <ol class="top-productos"><li><span class="top-puesto">1</span><div><b>Hogaza</b><div class="adm-progreso"><span style="width:90%"></span></div></div><b>$420.000</b></li></ol> */
-
-.periodos{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:#fff}
-.periodos button{border:0;border-radius:999px;background:none;padding:9px 18px;color:var(--muted);font:600 14px var(--display);cursor:pointer;transition:background .2s,color .2s}
-.periodos button:hover{color:var(--ink)}
-.periodos button[aria-pressed="true"]{background:var(--olive);color:#fff}
-.ventas-fila{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
-.ventas-grafico .adm-barras{height:280px}
-.ventas-comparacion{display:flex;flex-wrap:wrap;gap:18px;margin:0 0 6px;font-size:13.5px;color:var(--muted)}
-.ventas-comparacion span{display:inline-flex;align-items:center;gap:8px}
-.ventas-comparacion i{width:12px;height:12px;border-radius:4px;background:var(--olive)}
-.ventas-comparacion i.anterior{background:var(--sage-2)}
-.top-productos{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:top}
-.top-productos li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:12px}
-.top-puesto{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sage);color:var(--olive);font-size:14px;font-weight:700}
-.top-productos li:first-child .top-puesto{background:var(--olive);color:#fff}
-.top-productos b{font-size:14.5px}
-.top-productos small{display:block;margin-bottom:6px;color:var(--muted);font-size:12.5px}
-.metodos{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.ventas-tabla-pie{display:flex;justify-content:flex-end;gap:24px;padding:16px 14px 0;font-size:14.5px}
-.ventas-tabla-pie b{font-size:18px}
-@media(max-width:1180px){.ventas-fila{grid-template-columns:1fr}}
-@media(max-width:560px){.periodos{display:flex;overflow-x:auto}.periodos button{flex:none}}
+/* PANIA Admin - Ventas: refuerzo de legibilidad de totales */
+.admin-main .t td:last-child,.admin-main .t td:nth-last-child(2){font-variant-numeric:tabular-nums}

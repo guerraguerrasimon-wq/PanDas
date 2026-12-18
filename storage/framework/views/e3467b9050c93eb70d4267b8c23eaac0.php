@@ -11,7 +11,7 @@
   </section>
 
   <section class="p-section p-split">
-    <div class="p-photo"><img src="<?php echo e(asset('assets/images/presentation/obrador.jpg')); ?>" alt="El obrador de DAS" onerror="this.remove()"></div>
+    <div class="p-photo"><img src="<?php echo e(asset('assets/images/presentation/obrador.jpg')); ?>" alt="El obrador de DAS"></div>
     <div class="p-card">
       <span class="p-eyebrow">Nuestra forma de trabajar</span>
       <h2>Tiempo, harina y oficio.</h2>

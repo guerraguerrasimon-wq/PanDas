@@ -1,7 +1,7 @@
 @extends('layouts.LayoutCliente')
 
 @section('title', 'Mis pedidos · DAS Panadería')
-@section('page', 'account')
+@section('page', 'orders')
 
 @php
   $estados = [

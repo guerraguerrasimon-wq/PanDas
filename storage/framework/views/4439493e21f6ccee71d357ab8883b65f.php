@@ -13,7 +13,7 @@ $items = [
 ];
 ?>
 <aside class="side" aria-label="Menú de administración">
-<div class="brand">DAS<small>ADMINISTRACIÓN</small></div>
+<div class="brand">DAS <small>ADMINISTRACIÓN</small></div>
 <?php $__currentLoopData = $items; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as [$key, $label, $icon, $url]): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
     <a class="s-i <?php echo e($pg === $key ? 'on' : ''); ?>" href="<?php echo e($url); ?>" <?php if($pg === $key): ?> aria-current="page" <?php endif; ?>><?php echo $__env->make('components.Icono', ['n' => $icon], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php echo e($label); ?></a>
 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>

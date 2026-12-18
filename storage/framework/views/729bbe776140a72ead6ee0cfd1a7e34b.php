@@ -5,7 +5,7 @@
 <?php $__env->startSection('page', 'ventas'); ?>
 
 <?php $__env->startSection('content'); ?>
-  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+  <div class="stats stats-3">
     <div class="stat"><span>Vendido (30 días)</span><strong><?php echo e($total30 === null ? 'No disponible' : '$'.number_format($total30, 0, ',', '.')); ?></strong></div>
     <div class="stat"><span>Ventas confirmadas</span><strong><?php echo e($numVentas === null ? 'No disponible' : $numVentas); ?></strong></div>
     <div class="stat"><span>Ticket promedio</span><strong><?php echo e($numVentas === null ? 'No disponible' : '$'.number_format($numVentas ? $total30 / $numVentas : 0, 0, ',', '.')); ?></strong></div>

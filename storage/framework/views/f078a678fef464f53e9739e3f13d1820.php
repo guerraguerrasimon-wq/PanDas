@@ -5,7 +5,7 @@
 <?php $__env->startSection('page', 'dashboard'); ?>
 
 <?php $__env->startSection('content'); ?>
-  <div class="stats">
+  <div class="stats stats-4">
     <div class="stat"><span>Ingresos de hoy</span><strong><?php echo e($ingresosHoy === null ? 'No disponible' : '$'.number_format($ingresosHoy, 0, ',', '.')); ?></strong></div>
     <div class="stat"><span>Egresos del mes</span><strong><?php echo e($egresosMes === null ? 'No disponible' : '$'.number_format($egresosMes, 0, ',', '.')); ?></strong></div>
     <div class="stat"><span>Pedidos por atender</span><strong><?php echo e($pedidosPendientes === null ? 'No disponible' : $pedidosPendientes); ?></strong></div>

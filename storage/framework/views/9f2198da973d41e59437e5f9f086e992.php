@@ -3,6 +3,10 @@
 <?php $__env->startSection('title', 'Revisa tu correo · DAS Panadería'); ?>
 <?php $__env->startSection('page', 'verify'); ?>
 
+<?php $__env->startPush('head'); ?>
+<link rel="stylesheet" href="<?php echo e(asset('assets/css/auth/_RecuperarContrasena.css')); ?>">
+<?php $__env->stopPush(); ?>
+
 <?php $__env->startSection('content'); ?>
 <div class="auth-page">
   <aside class="auth-panel" aria-label="Presentación de DAS">

@@ -15,19 +15,20 @@
 
 @section('content')
   {{-- Cabecera --}}
-  <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px">
-    <span class="circle" style="width:76px;height:76px;font-size:28px;font-weight:800;background:var(--sage);color:var(--olive-d)">{{ mb_strtoupper(mb_substr($user->nombres, 0, 1)) }}</span>
+  <div class="cuenta-perfil">
+    <span class="cuenta-avatar">{{ mb_strtoupper(mb_substr($user->nombres, 0, 1)) }}</span>
     <div>
-      <h1 style="font-size:26px">{{ $user->nombres }} {{ $user->apellidos }}</h1>
+      <h1 class="cuenta-nombre">{{ $user->nombres }} {{ $user->apellidos }}</h1>
+      <p class="cuenta-correo">{{ $user->correo }}</p>
       <button class="btn btn-soft mini" type="button" data-open="modal-perfil" style="margin-top:6px">Editar perfil</button>
     </div>
   </div>
 
   {{-- Accesos --}}
-  <div class="bento" style="margin-bottom:26px">
-    <a class="tile" href="{{ route('orders.index') }}" style="background:#fff;color:var(--ink)">{!! $m('receipt') !!}<strong>Pedidos @if($pedidosActivos)<span class="tag warn">{{ $pedidosActivos }} en curso</span>@endif</strong></a>
-    <button class="tile" type="button" data-open="modal-ayuda" style="background:#fff;border:0;font:inherit;text-align:left;cursor:pointer">{!! $m('headset') !!}<strong>Ayuda</strong></button>
-    <button class="tile" type="button" data-open="modal-pagos" style="background:#fff;color:var(--ink);border:0;font:inherit;text-align:left;cursor:pointer">{!! $m('card') !!}<strong>Métodos de pago</strong></button>
+  <div class="bento cuenta-accesos">
+    <a class="tile cuenta-acceso" href="{{ route('orders.index') }}" style="background:#fff;color:var(--ink)">{!! $m('receipt') !!}<strong>Pedidos @if($pedidosActivos)<span class="tag warn">{{ $pedidosActivos }} en curso</span>@endif</strong></a>
+    <button class="tile cuenta-acceso" type="button" data-open="modal-ayuda" style="background:#fff;border:0;font:inherit;text-align:left;cursor:pointer">{!! $m('headset') !!}<strong>Ayuda</strong></button>
+    <button class="tile cuenta-acceso" type="button" data-open="modal-pagos" style="background:#fff;color:var(--ink);border:0;font:inherit;text-align:left;cursor:pointer">{!! $m('card') !!}<strong>Métodos de pago</strong></button>
   </div>
 
   <section>
@@ -69,7 +70,7 @@
   </section>
 
   {{-- ========== MODALES ========== --}}
-  <div class="modal" id="modal-perfil" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-perfil" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Editar perfil</h2><button class="circle soft" data-close type="button" aria-label="Cerrar">{!! $m('x') !!}</button></div>
     <form action="{{ route('account.profile') }}" method="POST">@csrf @method('PUT')
       <div class="two"><div class="field"><label>Nombre</label><input class="input" name="nombres" value="{{ old('nombres', $user->nombres) }}" required maxlength="80"></div>
@@ -80,7 +81,7 @@
     </form>
   </div></div>
 
-  <div class="modal" id="modal-direcciones" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-direcciones" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Direcciones</h2><button class="circle soft" data-close type="button" aria-label="Cerrar">{!! $m('x') !!}</button></div>
     <div class="list" style="margin-bottom:18px">
       @forelse($direcciones as $d)
@@ -99,7 +100,7 @@
     </form>
   </div></div>
 
-  <div class="modal" id="modal-pagos" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-pagos" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Métodos de pago</h2><button class="circle soft" data-close type="button" aria-label="Cerrar">{!! $m('x') !!}</button></div>
     <div class="list" style="margin-bottom:18px">
       @forelse($tarjetas as $t)
@@ -119,7 +120,7 @@
     </form>
   </div></div>
 
-  <div class="modal" id="modal-facturacion" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-facturacion" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Datos de facturación</h2><button class="circle soft" data-close type="button" aria-label="Cerrar">{!! $m('x') !!}</button></div>
     <form action="{{ route('account.billing') }}" method="POST">@csrf @method('PUT')
       <div class="two"><div class="field"><label>Tipo de documento</label><select class="input" name="tipo_documento">@foreach(['CC','CE','NIT','Pasaporte'] as $td)<option @selected(($facturacion->tipo_documento ?? 'CC') === $td)>{{ $td }}</option>@endforeach</select></div>
@@ -131,7 +132,7 @@
     </form>
   </div></div>
 
-  <div class="modal" id="modal-notificaciones" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-notificaciones" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Notificaciones</h2><button class="circle soft" data-close type="button" aria-label="Cerrar">{!! $m('x') !!}</button></div>
     <form action="{{ route('account.notifications') }}" method="POST">@csrf @method('PUT')
       @foreach(['notif_pedidos' => 'Estado de mis pedidos', 'notif_reservas' => 'Recordatorios de reservas', 'notif_ofertas' => 'Ofertas y lo recién horneado'] as $campo => $label)
@@ -142,20 +143,20 @@
     </form>
   </div></div>
 
-  <div class="modal" id="modal-ayuda" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-ayuda" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Ayuda</h2><button class="circle soft" data-close type="button" aria-label="Cerrar">{!! $m('x') !!}</button></div>
     <p>¿Algún problema con un pedido o una reserva? Escríbenos y te ayudamos.</p>
     <a class="btn btn-block" href="{{ route('contact.index') }}">Contactar a DAS</a>
   </div></div>
 
   @foreach($legales as $k => [$titulo, $texto])
-    <div class="modal" id="modal-{{ $k }}" role="dialog" aria-modal="true"><div class="modal-box">
+    <div class="modal" hidden id="modal-{{ $k }}" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
       <div class="modal-head"><h2>{{ $titulo }}</h2><button class="circle soft" data-close type="button" aria-label="Cerrar">{!! $m('x') !!}</button></div>
       <p>{{ $texto }}</p>
     </div></div>
   @endforeach
 
-  <div class="modal" id="modal-todas" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal" hidden id="modal-todas" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">
     <div class="modal-head"><h2>Cerrar todas las sesiones</h2><button class="circle soft" data-close type="button" aria-label="Cerrar">{!! $m('x') !!}</button></div>
     <p class="page-sub">Cerraremos tu cuenta en todos los dispositivos menos en este. Confirma con tu contraseña.</p>
     <form action="{{ route('account.logoutAll') }}" method="POST">@csrf

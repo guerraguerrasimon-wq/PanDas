@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="<?php echo e(asset('assets/css/variables.css')); ?>">
   <link rel="stylesheet" href="<?php echo e(asset('assets/css/global.css')); ?>">
   <link rel="stylesheet" href="<?php echo e(asset('assets/css/presentation/InicioPresentacion.css')); ?>">
+  <?php if(trim($__env->yieldContent('page')) === 'catalogo'): ?>
+    <link rel="stylesheet" href="<?php echo e(asset('assets/css/presentation/CatalogoPresentacion.css')); ?>">
+  <?php endif; ?>
   <?php echo $__env->yieldPushContent('styles'); ?>
 </head>
 <body class="p-body" data-area="presentation" data-page="<?php echo $__env->yieldContent('page'); ?>">
@@ -24,8 +27,12 @@
     <?php echo $__env->make('components.FooterPresentacion', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
   </div>
   <script src="<?php echo e(asset('assets/js/global.js')); ?>" defer></script>
-  <script src="<?php echo e(asset('assets/js/components/Navbar.js')); ?>" defer></script>
-  <script src="<?php echo e(asset('assets/js/presentation/InicioPresentacion.js')); ?>" defer></script>
+  <script src="<?php echo e(asset('assets/js/components/navbar.js')); ?>" defer></script>
+  <?php if(trim($__env->yieldContent('page')) === 'catalogo'): ?>
+    <script src="<?php echo e(asset('assets/js/presentation/CatalogoPresentacion.js')); ?>" defer></script>
+  <?php else: ?>
+    <script src="<?php echo e(asset('assets/js/presentation/InicioPresentacion.js')); ?>" defer></script>
+  <?php endif; ?>
   <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
 </html>

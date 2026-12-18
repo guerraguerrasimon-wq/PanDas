@@ -1,7 +1,7 @@
 
 
 <?php $__env->startSection('title', 'Mis pedidos · DAS Panadería'); ?>
-<?php $__env->startSection('page', 'account'); ?>
+<?php $__env->startSection('page', 'orders'); ?>
 
 <?php
   $estados = [

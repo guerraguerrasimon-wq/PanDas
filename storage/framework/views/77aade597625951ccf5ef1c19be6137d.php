@@ -37,5 +37,5 @@ $paths = [
     'menu'=>'M4 7h16M4 12h16M4 17h16',
 ];
 ?>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<?php echo e($paths[$n] ?? $paths['info']); ?>"/></svg>
+<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="<?php echo e($paths[$n] ?? $paths['info']); ?>"/></svg>
 <?php /**PATH C:\Users\simon\PanDas_V2\resources\views/components/Icono.blade.php ENDPATH**/ ?>

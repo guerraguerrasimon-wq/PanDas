@@ -68,3 +68,49 @@
   .ayuda-contacto{grid-template-columns:1fr}
   .legal{padding:24px 20px;border-radius:24px}
 }
+
+/* Current account view: menus, profile and action buttons. */
+.cuenta-perfil{display:flex;align-items:center;gap:18px;margin:8px 0 24px;padding:22px 24px;border-radius:28px;background:var(--sage)}
+.cuenta-avatar{display:grid;place-items:center;flex:none;width:72px;height:72px;border-radius:50%;background:var(--olive);color:#fff;font-size:28px;font-weight:800}
+.cuenta-identidad{min-width:0}
+.cuenta-identidad .cuenta-nombre{margin:0;font-size:clamp(24px,4vw,32px);font-weight:600;overflow-wrap:anywhere}
+.cuenta-identidad .cuenta-correo{margin:2px 0 4px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.cuenta-accesos{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 26px}
+.cuenta-accesos>.cuenta-acceso{min-height:118px;border:0;background:#fff;color:var(--ink);font:600 14px var(--display);text-align:left;text-decoration:none;cursor:pointer}
+.cuenta-accesos>.cuenta-acceso:hover{background:#faf9f4;color:var(--olive)}
+.cuenta-accesos>.cuenta-acceso .ico{width:28px;height:28px;color:var(--olive)}
+.menu{display:grid;overflow:hidden;border-radius:24px;background:#fff}
+.menu>a,.menu>.m-item{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font:500 15px var(--display);text-align:left;text-decoration:none;cursor:pointer}
+.menu>a:last-child,.menu>.m-item:last-child{border-bottom:0}
+.menu>a:hover,.menu>.m-item:hover{background:#faf9f4;color:var(--olive)}
+.menu>a>.ico,.menu>.m-item>.ico{flex:none;width:21px;height:21px;color:var(--olive)}
+.menu .go{flex:none;margin-left:auto;width:38px;height:38px;color:var(--olive)}
+.menu .go .ico{width:17px;height:17px}
+.menu .go:hover{transform:none}
+.menu .m-item:focus-visible,.menu>a:focus-visible{outline:3px solid rgba(85,102,58,.4);outline-offset:-3px}
+
+/* Account dialogs are hidden overlays opened by the account-page script. */
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;width:100%;height:100dvh;max-height:none;margin:0;padding:16px;border:0;border-radius:0;background:rgba(31,35,28,.54);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);overflow-y:auto}
+.modal[hidden]{display:none!important}
+.modal.is-open{display:flex}
+.modal-box{position:relative;width:min(560px,100%);max-height:min(90dvh,850px);overflow-y:auto;padding:24px;border:1px solid rgba(31,35,28,.08);border-radius:28px;background:var(--bg);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.3)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.modal-head h2{margin:0;font-size:clamp(21px,4vw,26px);font-weight:600;letter-spacing:-.02em}
+.modal-box form{margin:0}
+.modal-box .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.modal-box .field{display:grid;gap:6px;min-width:0;margin-bottom:12px}
+.modal-box .field label{color:var(--ink);font-size:13px;font-weight:700}
+.modal-box .input{display:block;width:100%;min-width:0;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:15px var(--display);outline:0}
+.modal-box .input:focus{border-color:var(--olive);box-shadow:0 0 0 3px rgba(85,102,58,.14)}
+.modal-box .btn-block{margin-top:4px}
+body.account-modal-open{overflow:hidden}
+@media(max-width:620px){
+  .cuenta-perfil{padding:18px;gap:14px}
+  .cuenta-avatar{width:60px;height:60px;font-size:24px}
+  .cuenta-accesos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cuenta-accesos>.cuenta-acceso{min-height:104px;padding:16px}
+  .menu>a,.menu>.m-item{min-height:58px;padding:9px 12px;font-size:14px}
+  .modal{align-items:flex-end;padding:0}
+  .modal-box{width:100%;max-height:92dvh;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0}
+}
+@media(max-width:420px){.modal-box .two{grid-template-columns:1fr}}

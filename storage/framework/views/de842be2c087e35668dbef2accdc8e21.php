@@ -3,10 +3,6 @@
 <?php $__env->startSection('title', 'Inicio · DAS Panadería'); ?>
 <?php $__env->startSection('page', 'home'); ?>
 
-<?php $__env->startPush('styles'); ?>
-  <link rel="stylesheet" href="<?php echo e(asset('assets/css/client/_DashboardCliente.css')); ?>?v=2">
-<?php $__env->stopPush(); ?>
-
 <?php $__env->startSection('content'); ?>
   
   <div class="topbar">

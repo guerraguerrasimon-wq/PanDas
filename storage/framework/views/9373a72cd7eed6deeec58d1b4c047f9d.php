@@ -20,7 +20,7 @@
       <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 
       <h4>Precio máximo</h4>
-      <input type="range" name="precio_max" min="1000" max="<?php echo e($precioTope); ?>" step="500" value="<?php echo e($precioMax ?? $precioTope); ?>" style="width:100%;accent-color:var(--olive)" oninput="this.nextElementSibling.textContent='$'+Number(this.value).toLocaleString('es-CO')">
+      <input type="range" name="precio_max" min="1000" max="<?php echo e($precioTope); ?>" step="500" value="<?php echo e($precioMax ?? $precioTope); ?>" style="width:100%;accent-color:var(--olive)" aria-label="Precio máximo">
       <small class="p-muted">$<?php echo e(number_format($precioMax ?? $precioTope, 0, ',', '.')); ?></small>
 
       <?php if($categoriaActiva): ?><input type="hidden" name="categoria" value="<?php echo e(\Illuminate\Support\Str::slug($categoriaActiva->nombre)); ?>"><?php endif; ?>

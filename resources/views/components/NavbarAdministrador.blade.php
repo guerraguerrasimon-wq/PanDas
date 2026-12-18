@@ -13,7 +13,7 @@ $items = [
 ];
 @endphp
 <aside class="side" aria-label="Menú de administración">
-<div class="brand">DAS<small>ADMINISTRACIÓN</small></div>
+<div class="brand">DAS <small>ADMINISTRACIÓN</small></div>
 @foreach($items as [$key, $label, $icon, $url])
     <a class="s-i {{ $pg === $key ? 'on' : '' }}" href="{{ $url }}" @if($pg === $key) aria-current="page" @endif>@include('components.Icono', ['n' => $icon]){{ $label }}</a>
 @endforeach

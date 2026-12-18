@@ -10,26 +10,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('assets/css/variables.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/global.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/components/_Modales.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/admin/_DashboardAdministrador.css') }}">
-  @php($adminPage = trim($__env->yieldContent('page')))
-  @php($adminStyles = [
-    'productos' => ['_ProductosAdministrador.css'],
-    'inventario' => ['_InventarioAdministrador.css'],
-    'pedidos' => ['_PedidosAdministrador.css'],
-    'reservaciones' => ['_ReservacionesAdministrador.css'],
-    'mesas' => ['_MesasAdministrador.css'],
-    'cupones' => ['_CuponesAdministrador.css'],
-    'ventas' => ['_VentasAdministrador.css'],
-    'egresos' => ['_EgresosAdministrador.css'],
-  ])
-  @foreach($adminStyles[$adminPage] ?? [] as $style)
+  @foreach([
+    '_ProductosAdministrador.css', '_InventarioAdministrador.css', '_PedidosAdministrador.css',
+    '_ReservacionesAdministrador.css', '_MesasAdministrador.css', '_CuponesAdministrador.css',
+    '_VentasAdministrador.css', '_EgresosAdministrador.css',
+  ] as $style)
     <link rel="stylesheet" href="{{ asset('assets/css/admin/'.$style) }}">
   @endforeach
   @stack('styles')
 </head>
 <body class="admin" data-area="admin" data-page="@yield('page')">
   @include('components.Notificacion')
+  <div class="side-overlay" aria-hidden="true"></div>
   <div class="admin-shell">
+    <header class="admin-topbar">
+      <button class="admin-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">@include('components.Icono', ['n' => 'menu'])</button>
+      <span class="brand-mini">DAS · ADMINISTRACIÓN</span>
+    </header>
     @include('components.NavbarAdministrador')
     <main class="admin-main">
       <h1 class="page-title">@yield('title')</h1>
@@ -37,10 +36,7 @@
       @yield('content')
     </main>
   </div>
-  @php($adminScripts = ['dashboard' => '_DashboardAdministrador.js', 'inventario' => '_InventarioAdministrador.js', 'mesas' => '_MesasAdministrador.js', 'ventas' => '_VentasAdministrador.js', 'egresos' => '_EgresosAdministrador.js'])
-  @if(isset($adminScripts[$adminPage]) && file_exists(public_path('assets/js/admin/'.$adminScripts[$adminPage])))
-    <script src="{{ asset('assets/js/admin/'.$adminScripts[$adminPage]) }}" defer></script>
-  @endif
+  <script src="{{ asset('assets/js/admin/_DashboardAdministrador.js') }}" defer></script>
   @stack('scripts')
 </body>
 </html>
