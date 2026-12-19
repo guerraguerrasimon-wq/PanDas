@@ -78,4 +78,8 @@
 .page .card{padding:22px;background:#fff}
 .page .card .field{display:grid;gap:7px;margin-bottom:14px}
 .page .card .input{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit}
+.checkout-payment{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--sage)}
+.checkout-payment .row-ico{flex:none}
+.checkout-payment strong,.checkout-payment small{display:block}
+.checkout-payment small{margin-top:3px;color:var(--muted);font-size:12px}
 @media(max-width:600px){.list>.row{grid-template-columns:54px minmax(0,1fr) auto;gap:10px}.list>.row>.thumb{width:54px;height:54px}.list>.row>strong{grid-column:2;grid-row:2;text-align:left!important}.list>.row form:has(input[name="cantidad"]){grid-column:3;grid-row:1}.list>.row form:has(button[aria-label^="Quitar"]){grid-column:3;grid-row:2}.total.card{align-items:stretch!important;flex-direction:column}.total.card .btn{justify-content:center}}

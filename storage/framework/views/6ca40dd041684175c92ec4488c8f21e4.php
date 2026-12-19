@@ -33,9 +33,7 @@
     $filas = $productos->map(function ($p) use ($categorias, $unidades, $proveedores) {
     $estado = $p->activo && $p->disponible ? '<span class="tag ok">Disponible</span>' : '<span class="tag bad">Oculto</span>';
     $accion = view('admin.components.AccionesProducto', compact('p', 'categorias', 'unidades', 'proveedores'))->render();
-    $thumb = $p->imagen_url
-        ? '<img src="'.e($p->imagen_url).'" alt="'.e($p->nombre).'" loading="lazy" onerror="this.style.display=\'none\'" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:#e4e8da">'
-        : '<span style="display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#e4e8da;color:#55663a;font-size:12px;font-weight:700;flex:none">PAN</span>';
+    $thumb = view('components.ImagenProducto', ['product' => $p, 'imageClass' => 'prod-thumb', 'fallback' => 'pan'])->render();
     $celda = '<div style="display:flex;align-items:center;gap:10px">'.$thumb.'<span>'.e($p->nombre).'</span></div>';
     return [$celda, e(optional($p->categoria)->nombre), '$'.number_format($p->precio_venta, 0, ',', '.'), rtrim(rtrim(number_format($p->stock_actual, 3, '.', ''), '0'), '.'), $estado, $accion];
     })->all();

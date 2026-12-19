@@ -45,7 +45,7 @@
         <?php $__empty_1 = true; $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $p): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
           <article class="p-prod">
             <div class="pic">
-              <?php if($p->imagen_url): ?><img src="<?php echo e($p->imagen_url); ?>" alt="<?php echo e($p->nombre); ?>" loading="lazy" onerror="this.style.display='none'"><?php endif; ?>
+              <?php echo $__env->make('components.ImagenProducto', ['product' => $p], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
               <?php if($p->categoria): ?><span class="p-pill"><?php echo e($p->categoria->nombre); ?></span><?php endif; ?>
             </div>
             <h3><?php echo e($p->nombre); ?></h3>

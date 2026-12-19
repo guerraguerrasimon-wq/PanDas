@@ -45,7 +45,7 @@
         @forelse($products as $p)
           <article class="p-prod">
             <div class="pic">
-              @if($p->imagen_url)<img src="{{ $p->imagen_url }}" alt="{{ $p->nombre }}" loading="lazy" onerror="this.style.display='none'">@endif
+              @include('components.ImagenProducto', ['product' => $p])
               @if($p->categoria)<span class="p-pill">{{ $p->categoria->nombre }}</span>@endif
             </div>
             <h3>{{ $p->nombre }}</h3>

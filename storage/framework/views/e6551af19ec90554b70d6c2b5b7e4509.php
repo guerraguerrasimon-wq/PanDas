@@ -20,6 +20,7 @@
     'favorites' => '_FavoritosCliente.css',
     'offers' => '_OfertasCliente.css',
     'account' => '_CuentaCliente.css',
+    'wallet' => '_CuentaCliente.css',
     'orders' => '_PedidosCliente.css',
     'reservations' => '_ReservacionesCliente.css',
   ]); ?>
@@ -37,15 +38,23 @@
     <?php echo $__env->yieldContent('content'); ?>
   </main>
 
-  <?php echo $__env->make('components.ModalReservacion', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+  <?php if($clientPage === 'reservations' && ($reservationsEnabled ?? false)): ?>
+    <?php echo $__env->make('components.ModalReservacion', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+  <?php endif; ?>
 
   <?php ($clientScripts = [
     'account' => '_CuentaCliente.js',
     'cart' => '_CarritoCliente.js',
     'favorites' => '_FavoritosCliente.js',
+    'home' => 'DashboardClienteCarousel.js',
+    'offers' => 'OfertasCliente.js',
   ]); ?>
   <?php if(isset($clientScripts[$clientPage]) && file_exists(public_path('assets/js/Client/'.$clientScripts[$clientPage]))): ?>
     <script src="<?php echo e(asset('assets/js/Client/'.$clientScripts[$clientPage])); ?>" defer></script>
+  <?php endif; ?>
+  <?php if($clientPage === 'reservations' && ($reservationsEnabled ?? false)): ?>
+    <script src="<?php echo e(asset('assets/js/components/_Modales.js')); ?>" defer></script>
+    <script src="<?php echo e(asset('assets/js/Client/_ReservacionesCliente.js')); ?>" defer></script>
   <?php endif; ?>
   <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>

@@ -15,7 +15,7 @@
     @forelse($favorites as $fav)
       @php $p = $fav->product; @endphp
       <div class="row">
-        <div class="thumb">@if($p->imagen_url)<img src="{{ $p->imagen_url }}" alt="{{ $p->nombre }}" loading="lazy" onerror="this.style.display='none'">@else @include('components.Icono', ['n' => 'bread']) @endif</div>
+        <div class="thumb">@include('components.ImagenProducto', ['product' => $p])</div>
         <div class="info"><h3>{{ $p->nombre }}</h3><span>${{ number_format($p->precio_venta, 0, ',', '.') }}</span></div>
         <form action="{{ route('favorites.toggle', $p) }}" method="POST">@csrf<button class="circle soft on" type="submit" aria-label="Quitar {{ $p->nombre }} de favoritos">@include('components.Icono', ['n' => 'heart'])</button></form>
         <form action="{{ route('cart.add', $p) }}" method="POST">@csrf<button class="circle" type="submit" aria-label="Agregar {{ $p->nombre }} al carrito">@include('components.Icono', ['n' => 'plus'])</button></form>

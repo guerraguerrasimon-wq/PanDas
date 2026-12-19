@@ -14,7 +14,6 @@
     <small class="p-muted">Elaborado cada mañana, aquí en nuestro obrador.</small>
     </div>
     <div class="p-photo">
-    <img src="{{ asset('assets/images/presentation/hogaza-masa-madre.jpg') }}" alt="Hogaza de masa madre recién horneada">
     <div class="p-float">
         <div><small>La firma de la casa</small><strong>Hogaza de masa madre</strong><div class="p-muted" style="font-size:12px">Corteza crujiente, interior de otro mundo.</div></div>
         <a class="p-circle" href="{{ route('catalog.index') }}" aria-label="Ver catálogo">@include('components.Icono', ['n' => 'arrow'])</a>
@@ -47,7 +46,7 @@
     @forelse($destacados as $p)
         <article class="p-prod">
         <div class="pic">
-            @if($p->imagen_url)<img src="{{ $p->imagen_url }}" alt="{{ $p->nombre }}" loading="lazy" onerror="this.style.display='none'">@endif
+            @include('components.ImagenProducto', ['product' => $p])
             @if($p->categoria)<span class="p-pill">{{ $p->categoria->nombre }}</span>@endif
         </div>
         <h3>{{ $p->nombre }}</h3>
@@ -62,7 +61,7 @@
 </section>
 
 <section class="p-section p-split">
-    <div class="p-photo"><img src="{{ asset('assets/images/presentation/obrador.jpg') }}" alt="Manos amasando en el obrador"></div>
+    <div class="p-photo"></div>
     <div class="p-card">
     <span class="p-eyebrow">Dentro de DAS</span>
     <h2>Manos a la masa.<br>Corazón en el barrio.</h2>

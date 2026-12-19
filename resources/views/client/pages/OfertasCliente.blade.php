@@ -19,7 +19,7 @@
           <span class="tag glass" style="width:fit-content">{{ $texto($c) }}</span>
           <h3 style="font-size:22px">{{ $c->descripcion }}</h3>
           <span style="opacity:.75;font-size:13px">Hasta el {{ $c->vigente_hasta->translatedFormat('j \d\e F') }}</span>
-          <button class="btn {{ $loop->first ? 'btn-white' : 'btn-soft' }}" type="button" data-copy="{{ $c->codigo }}">{{ $c->codigo }}</button>
+          <button class="btn {{ $loop->first ? 'btn-white' : 'btn-soft' }}" type="button" data-copy="{{ $c->codigo }}" aria-label="Copiar código {{ $c->codigo }}">{{ $c->codigo }}</button>
         </div>
       @empty
         <div class="empty" style="grid-column:1/-1"><span class="ico">@include('components.Icono', ['n' => 'ticket'])</span><h3>No hay cupones por ahora</h3>Vuelve pronto: siempre hay algo rico por llegar.</div>

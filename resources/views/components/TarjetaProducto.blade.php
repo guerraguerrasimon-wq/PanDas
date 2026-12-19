@@ -2,11 +2,7 @@
 @php $modo = $modo ?? 'cliente'; $favoriteIds = $favoriteIds ?? []; @endphp
 <article class="prod">
 <div class="pic">
-    @if($product->imagen_url)
-    <img src="{{ $product->imagen_url }}" alt="{{ $product->nombre }}" loading="lazy" onerror="this.style.display='none'">
-    @else
-    @include('components.Icono', ['n' => 'bread'])
-    @endif
+    @include('components.ImagenProducto', ['product' => $product])
     @if($product->categoria)<span class="tag glass">{{ $product->categoria->nombre }}</span>@endif
 </div>
 

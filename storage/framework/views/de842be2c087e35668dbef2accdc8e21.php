@@ -25,27 +25,31 @@
 
   
   <section aria-label="Promociones">
-    <div class="carousel-track" id="promo-track">
-      <article class="promo p1"><div>
+    <div class="carousel-track" id="promo-track" role="region" aria-roledescription="carrusel" aria-label="Promociones" tabindex="0">
+      <article class="promo p1" id="promo-slide-1" role="group" aria-roledescription="diapositiva" aria-label="1 de 3"><div>
         <span class="tag glass">Recién horneado</span>
         <h2>Un buen día empieza con buen pan.</h2>
         <p>Descubre tus favoritos de DAS y pide algo para compartir.</p>
         <a class="btn btn-white" href="<?php echo e(route('catalog.index')); ?>">Explorar catálogo</a>
       </div></article>
-      <article class="promo p2"><div>
+      <article class="promo p2" id="promo-slide-2" role="group" aria-roledescription="diapositiva" aria-label="2 de 3"><div>
         <span class="tag glass">Desayunos virales</span>
         <h2>Lo que todos están pidiendo.</h2>
         <p>Las combinaciones que están dando de qué hablar.</p>
         <a class="btn btn-white" href="<?php echo e(route('catalog.index', ['categoria' => 'desayunos-virales'])); ?>">Ver desayunos</a>
       </div></article>
-      <article class="promo p3"><div>
+      <article class="promo p3" id="promo-slide-3" role="group" aria-roledescription="diapositiva" aria-label="3 de 3"><div>
         <span class="tag glass">Crazy deals</span>
         <h2><?php echo e($cupon ? $cupon->descripcion : 'Ofertas que se acaban rápido.'); ?></h2>
         <p><?php echo e($cupon ? 'Usa el código '.$cupon->codigo.' al pedir.' : 'Aprovecha los precios especiales de hoy.'); ?></p>
         <a class="btn btn-white" href="<?php echo e(route('offers.index')); ?>">Ver ofertas</a>
       </div></article>
     </div>
-    <div class="dots" id="promo-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="dots" id="promo-dots" role="group" aria-label="Elegir promoción">
+      <button class="on" type="button" aria-label="Mostrar promoción 1" aria-controls="promo-slide-1" aria-pressed="true"></button>
+      <button type="button" aria-label="Mostrar promoción 2" aria-controls="promo-slide-2" aria-pressed="false"></button>
+      <button type="button" aria-label="Mostrar promoción 3" aria-controls="promo-slide-3" aria-pressed="false"></button>
+    </div>
   </section>
 
   
@@ -91,12 +95,12 @@
     <div class="card dark" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
       <?php if($tarjetas->isEmpty()): ?>
         <div style="display:flex;align-items:center;gap:14px"><span class="circle" style="background:rgba(255,255,255,.12)"><?php echo $__env->make('components.Icono', ['n' => 'card'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></span>
-          <div><strong>Aún no tienes tarjetas guardadas</strong><div style="opacity:.65;font-size:13px">Agrega una para pagar más rápido.</div></div></div>
-        <a class="btn btn-white" href="<?php echo e(route('account.show')); ?>">Agregar tarjeta</a>
+          <div><strong>Aún no tienes métodos guardados</strong><div style="opacity:.65;font-size:13px"><?php echo e($paymentGatewayConfigured ? 'Puedes administrar métodos tokenizados en tu billetera.' : 'La pasarela de pago aún no está configurada.'); ?></div></div></div>
+        <a class="btn btn-white" href="<?php echo e(route('wallet.index')); ?>">Ver billetera</a>
       <?php else: ?>
         <?php $__currentLoopData = $tarjetas; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $t): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
           <div style="display:flex;align-items:center;gap:14px"><span class="circle" style="background:rgba(255,255,255,.12)"><?php echo $__env->make('components.Icono', ['n' => 'card'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></span>
-            <div><strong><?php echo e($t->marca); ?> •••• <?php echo e($t->ultimos4); ?></strong><div style="opacity:.65;font-size:13px"><?php echo e($t->titular); ?><?php if($t->principal): ?> · Principal <?php endif; ?></div></div></div>
+            <div><strong><?php echo e($t->marca); ?> •••• <?php echo e($t->ultimos4); ?></strong><div style="opacity:.65;font-size:13px"><?php if($t->principal): ?>Principal · <?php endif; ?><?php echo e($t->mes_vencimiento && $t->ano_vencimiento ? sprintf('%02d/%04d', $t->mes_vencimiento, $t->ano_vencimiento) : 'Sin vencimiento disponible'); ?></div></div></div>
         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
       <?php endif; ?>
     </div>

@@ -32,6 +32,9 @@
             <span class="page-sub" style="margin:0 0 0 auto"><?php echo e($o->creado_en ? $o->creado_en->translatedFormat('j M, H:i') : 'Fecha no disponible'); ?> · <strong style="color:var(--ink)">$<?php echo e(number_format($o->total, 0, ',', '.')); ?></strong></span>
           </summary>
           <div style="margin-top:14px;display:grid;gap:8px">
+            <?php if($o->pago): ?>
+              <div class="page-sub" style="margin:0;font-size:13px">Pago: <?php echo e($o->pago->estado === 'PENDIENTE' ? 'Pendiente para la entrega' : $o->pago->estado); ?> · <?php echo e($o->pago->metodo === 'cash_on_delivery' ? 'Pago al recibir' : $o->pago->metodo); ?></div>
+            <?php endif; ?>
             <?php $__currentLoopData = $o->items; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $it): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
               <div style="display:flex;justify-content:space-between;font-size:14px"><span><?php echo e($it->cantidad); ?> × <?php echo e($it->product->nombre ?? 'Producto'); ?></span><span>$<?php echo e(number_format($it->cantidad * $it->precio_unitario, 0, ',', '.')); ?></span></div>
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>

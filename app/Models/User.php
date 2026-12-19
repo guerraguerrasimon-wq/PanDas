@@ -80,4 +80,19 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class, 'usuario_id');
     }
+
+    public function reservations()
+    {
+        return $this->hasMany(Reservacion::class, 'usuario_id');
+    }
+
+    public function addresses()
+    {
+        return $this->hasMany(CustomerAddress::class, 'usuario_id');
+    }
+
+    public function paymentMethods()
+    {
+        return $this->hasMany(CustomerPaymentMethod::class, 'usuario_id');
+    }
 }

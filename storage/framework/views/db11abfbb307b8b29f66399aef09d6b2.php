@@ -11,7 +11,7 @@
     <?php $__empty_1 = true; $__currentLoopData = $items; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
     <?php $p = $item->product; ?>
     <div class="row">
-        <div class="thumb"><?php if($p->imagen_url): ?><img src="<?php echo e($p->imagen_url); ?>" alt="<?php echo e($p->nombre); ?>" loading="lazy" onerror="this.style.display='none'"><?php else: ?> <?php echo $__env->make('components.Icono', ['n' => 'bread'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?> <?php endif; ?></div>
+        <div class="thumb"><?php echo $__env->make('components.ImagenProducto', ['product' => $p], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></div>
         <div class="info"><h3><?php echo e($p->nombre); ?></h3><span>$<?php echo e(number_format($p->precio_venta, 0, ',', '.')); ?> c/u</span></div>
         <form action="<?php echo e(route('cart.update', $item)); ?>" method="POST">
         <?php echo csrf_field(); ?> <?php echo method_field('PATCH'); ?>
@@ -29,22 +29,31 @@
 <?php if($items->count()): ?>
     <form class="card" style="margin-top:18px" action="<?php echo e(route('cart.checkout')); ?>" method="POST">
       <?php echo csrf_field(); ?>
+      <input type="hidden" name="checkout_key" value="<?php echo e($checkoutKey); ?>">
+      <input type="hidden" name="metodo_pago" value="cash_on_delivery">
       <div class="field">
-        <label for="direccion_id">Dirección de entrega</label>
+        <label for="<?php echo e($direcciones->isEmpty() ? 'direccion_texto' : 'direccion_id'); ?>">Dirección de entrega</label>
         <?php if($direcciones->isEmpty()): ?>
           <input class="input" id="direccion_texto" name="direccion_texto" placeholder="Escribe la dirección de entrega" required maxlength="255">
-          <span class="page-sub" style="margin:0;font-size:12px">También puedes guardar direcciones en tu cuenta.</span>
+          <span class="page-sub" style="margin:0;font-size:12px">Puedes guardar direcciones desde tu cuenta.</span>
         <?php else: ?>
           <select class="input" id="direccion_id" name="direccion_id" required>
-            <?php $__currentLoopData = $direcciones; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $d): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option value="<?php echo e($d->id); ?>" <?php if($d->principal): echo 'selected'; endif; ?>><?php echo e($d->alias); ?> · <?php echo e($d->direccion); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            <?php $__currentLoopData = $direcciones; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $d): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option value="<?php echo e($d->id); ?>" <?php if($d->principal): echo 'selected'; endif; ?>><?php echo e($d->alias); ?> · <?php echo e($d->direccion); ?>, <?php echo e($d->ciudad); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
           </select>
         <?php endif; ?>
       </div>
+      <div class="field">
+        <label>Método de pago disponible</label>
+        <div class="checkout-payment" role="status">
+          <span class="row-ico"><?php echo $__env->make('components.Icono', ['n' => 'cash'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></span>
+          <span><strong>Pago al recibir</strong><small>El pedido se registrará pendiente; no se realizará un cobro en línea.</small></span>
+        </div>
+      </div>
       <div class="total card dark" style="display:flex;justify-content:space-between;align-items:center;border-radius:var(--r-lg);margin-top:6px">
         <div><span style="opacity:.7;font-size:13px">Total</span><br><strong style="font-size:28px">$<?php echo e(number_format($total, 0, ',', '.')); ?></strong></div>
-        <button class="btn btn-white" type="submit">Hacer pedido <?php echo $__env->make('components.Icono', ['n' => 'arrow'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></button>
+        <button class="btn btn-white" type="submit">Confirmar pedido <?php echo $__env->make('components.Icono', ['n' => 'arrow'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></button>
       </div>
-      <p class="page-sub" style="margin:12px 4px 0;font-size:12px">El pago en línea se habilitará pronto; por ahora pagas al recibir.</p>
+      <p class="page-sub" style="margin:12px 4px 0;font-size:12px">El precio y el inventario se vuelven a validar al confirmar.</p>
     </form>
   <?php endif; ?>
 <?php $__env->stopSection(); ?>

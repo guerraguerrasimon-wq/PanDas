@@ -10,7 +10,7 @@
 <?php $__env->startSection('content'); ?>
 <div class="auth-page">
   <aside class="auth-panel" aria-label="Presentación de DAS">
-    <div class="img-slot panel-img"><img class="slot-img" src="<?php echo e(asset('assets/images/general/registro-panel.jpg')); ?>" alt=""></div>
+    <div class="img-slot panel-img"></div>
     <div class="panel-content">
       <div class="panel-brand"><strong>DAS</strong><span>PANADERÍA</span></div>
       <h2>Únete a DAS</h2>
@@ -26,7 +26,7 @@
   <main class="auth-main">
     <div class="auth-top"><a class="back-link" href="<?php echo e(route('home')); ?>">← Volver al sitio</a></div>
     <section class="auth-card">
-      <div class="m-hero"><div class="img-slot"><img class="slot-img" src="<?php echo e(asset('assets/images/general/registro-celular.jpg')); ?>" alt=""></div></div>
+      <div class="m-hero"><div class="img-slot"></div></div>
 
       <div class="welcome">
         <h1 class="auth-title">Crea tu cuenta</h1>

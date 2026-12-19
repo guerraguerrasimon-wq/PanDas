@@ -28,7 +28,7 @@
   <div class="bento cuenta-accesos">
     <a class="tile cuenta-acceso" href="<?php echo e(route('orders.index')); ?>" style="background:#fff;color:var(--ink)"><?php echo $m('receipt'); ?><strong>Pedidos <?php if($pedidosActivos): ?><span class="tag warn"><?php echo e($pedidosActivos); ?> en curso</span><?php endif; ?></strong></a>
     <button class="tile cuenta-acceso" type="button" data-open="modal-ayuda" style="background:#fff;border:0;font:inherit;text-align:left;cursor:pointer"><?php echo $m('headset'); ?><strong>Ayuda</strong></button>
-    <button class="tile cuenta-acceso" type="button" data-open="modal-pagos" style="background:#fff;color:var(--ink);border:0;font:inherit;text-align:left;cursor:pointer"><?php echo $m('card'); ?><strong>Métodos de pago</strong></button>
+    <a class="tile cuenta-acceso" href="<?php echo e(route('wallet.index')); ?>" style="background:#fff;color:var(--ink)"><?php echo $m('card'); ?><strong>Billetera</strong></a>
   </div>
 
   <section>
@@ -85,7 +85,13 @@
     <div class="modal-head"><h2>Direcciones</h2><button class="circle soft" data-close type="button" aria-label="Cerrar"><?php echo $m('x'); ?></button></div>
     <div class="list" style="margin-bottom:18px">
       <?php $__empty_1 = true; $__currentLoopData = $direcciones; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $d): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-        <div class="row" style="box-shadow:none"><div class="info"><h3><?php echo e($d->alias); ?> <?php if($d->principal): ?><span class="tag ok">Principal</span><?php endif; ?></h3><span><?php echo e($d->direccion); ?><?php if($d->referencia): ?> · <?php echo e($d->referencia); ?><?php endif; ?></span></div>
+        <div class="row address-row" style="box-shadow:none"><div class="info"><h3><?php echo e($d->alias); ?> <?php if($d->principal): ?><span class="tag ok">Principal</span><?php endif; ?></h3><span><?php echo e($d->direccion); ?>, <?php echo e($d->ciudad); ?><?php if($d->referencia): ?> · <?php echo e($d->referencia); ?><?php endif; ?></span></div>
+          <details class="address-edit"><summary>Editar</summary><form action="<?php echo e(route('account.addresses.update', $d)); ?>" method="POST"><?php echo csrf_field(); ?> <?php echo method_field('PUT'); ?>
+            <div class="field"><label>Nombre</label><input class="input" name="alias" value="<?php echo e($d->alias); ?>" required maxlength="40"></div>
+            <div class="two"><div class="field"><label>Ciudad</label><input class="input" name="ciudad" value="<?php echo e($d->ciudad); ?>" required maxlength="60"></div><div class="field"><label>Dirección</label><input class="input" name="direccion" value="<?php echo e($d->direccion); ?>" required maxlength="255"></div></div>
+            <div class="field"><label>Referencia</label><input class="input" name="referencia" value="<?php echo e($d->referencia); ?>" maxlength="120"></div>
+            <button class="btn btn-block" type="submit">Guardar dirección</button>
+          </form></details>
           <?php if (! ($d->principal)): ?><form action="<?php echo e(route('account.addresses.main', $d)); ?>" method="POST"><?php echo csrf_field(); ?> <?php echo method_field('PATCH'); ?><button class="btn btn-soft mini" type="submit">Principal</button></form><?php endif; ?>
           <form action="<?php echo e(route('account.addresses.destroy', $d)); ?>" method="POST"><?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?><button class="circle soft" type="submit" aria-label="Eliminar <?php echo e($d->alias); ?>"><?php echo $m('trash'); ?></button></form></div>
       <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
@@ -104,20 +110,20 @@
     <div class="modal-head"><h2>Métodos de pago</h2><button class="circle soft" data-close type="button" aria-label="Cerrar"><?php echo $m('x'); ?></button></div>
     <div class="list" style="margin-bottom:18px">
       <?php $__empty_1 = true; $__currentLoopData = $tarjetas; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $t): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-        <div class="row" style="box-shadow:none"><span class="circle soft"><?php echo $m('card'); ?></span><div class="info"><h3><?php echo e($t->marca); ?> •••• <?php echo e($t->ultimos4); ?></h3><span><?php echo e($t->titular); ?> · vence <?php echo e($t->vence); ?></span></div>
-          <form action="<?php echo e(route('account.cards.destroy', $t)); ?>" method="POST"><?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?><button class="circle soft" type="submit" aria-label="Eliminar tarjeta"><?php echo $m('trash'); ?></button></form></div>
+        <div class="row" style="box-shadow:none"><span class="circle soft"><?php echo $m('card'); ?></span><div class="info"><h3><?php echo e($t->marca); ?> •••• <?php echo e($t->ultimos4); ?></h3><span>Vence <?php echo e($t->mes_vencimiento && $t->ano_vencimiento ? sprintf('%02d/%04d', $t->mes_vencimiento, $t->ano_vencimiento) : 'no disponible'); ?> <?php if($t->principal): ?> · Principal <?php endif; ?></span></div>
+          <?php if($paymentGatewayConfigured): ?><form action="<?php echo e(route('account.cards.destroy', $t)); ?>" method="POST"><?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?><button class="circle soft" type="submit" aria-label="Eliminar método de pago"><?php echo $m('trash'); ?></button></form><?php endif; ?></div>
       <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
         <p class="page-sub">No tienes tarjetas guardadas.</p>
       <?php endif; ?>
     </div>
-    <form action="<?php echo e(route('account.cards.store')); ?>" method="POST"><strong style="display:block;margin-bottom:10px">Agregar tarjeta</strong><?php echo csrf_field(); ?>
-      <div class="field"><input class="input" name="titular" placeholder="Nombre en la tarjeta" required maxlength="80"></div>
-      <div class="two"><div class="field"><select class="input" name="marca" required><option>Visa</option><option>Mastercard</option><option>American Express</option><option>Otra</option></select></div>
-        <div class="field"><input class="input" name="ultimos4" placeholder="Últimos 4 dígitos" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></div></div>
-      <div class="field"><input class="input" name="vence" placeholder="Vence (MM/AA)" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxlength="5" required></div>
-      <p class="page-sub" style="font-size:12px">Solo guardamos la marca y los últimos 4 dígitos. El cobro real lo hará una pasarela de pagos.</p>
-      <button class="btn btn-block" type="submit">Guardar tarjeta</button>
-    </form>
+    <?php if($paymentGatewayConfigured): ?>
+      <form action="<?php echo e(route('account.cards.store')); ?>" method="POST"><?php echo csrf_field(); ?>
+        <p class="page-sub">La tarjeta se registrará en la página segura del proveedor. PANIA no recibe el número completo ni el CVV.</p>
+        <button class="btn btn-block" type="submit">Agregar método de pago seguro</button>
+      </form>
+    <?php else: ?>
+      <p class="page-sub">No hay una pasarela de pago configurada. No introduzcas aquí datos de tarjeta; PANIA no almacena números completos ni CVV.</p>
+    <?php endif; ?>
   </div></div>
 
   <div class="modal" hidden id="modal-facturacion" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">

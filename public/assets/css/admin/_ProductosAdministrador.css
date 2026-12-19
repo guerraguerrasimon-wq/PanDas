@@ -1,6 +1,7 @@
 /* PANIA Admin - Productos: cellas de tabla y editor inline */
 .prod-celda{display:flex;align-items:center;gap:10px;min-width:220px}
 .prod-thumb{flex:none;width:44px;height:44px;border-radius:10px;background:#e4e8da;color:var(--olive);font:700 12px/1 var(--display);display:grid;place-items:center;object-fit:cover}
+img.prod-thumb{display:block}
 .prod-celda span{font-weight:600;overflow-wrap:anywhere}
 .t-actions details > form .field{grid-column:auto}
 

@@ -28,7 +28,7 @@
   <div class="bento cuenta-accesos">
     <a class="tile cuenta-acceso" href="{{ route('orders.index') }}" style="background:#fff;color:var(--ink)">{!! $m('receipt') !!}<strong>Pedidos @if($pedidosActivos)<span class="tag warn">{{ $pedidosActivos }} en curso</span>@endif</strong></a>
     <button class="tile cuenta-acceso" type="button" data-open="modal-ayuda" style="background:#fff;border:0;font:inherit;text-align:left;cursor:pointer">{!! $m('headset') !!}<strong>Ayuda</strong></button>
-    <button class="tile cuenta-acceso" type="button" data-open="modal-pagos" style="background:#fff;color:var(--ink);border:0;font:inherit;text-align:left;cursor:pointer">{!! $m('card') !!}<strong>Métodos de pago</strong></button>
+    <a class="tile cuenta-acceso" href="{{ route('wallet.index') }}" style="background:#fff;color:var(--ink)">{!! $m('card') !!}<strong>Billetera</strong></a>
   </div>
 
   <section>
@@ -85,7 +85,13 @@
     <div class="modal-head"><h2>Direcciones</h2><button class="circle soft" data-close type="button" aria-label="Cerrar">{!! $m('x') !!}</button></div>
     <div class="list" style="margin-bottom:18px">
       @forelse($direcciones as $d)
-        <div class="row" style="box-shadow:none"><div class="info"><h3>{{ $d->alias }} @if($d->principal)<span class="tag ok">Principal</span>@endif</h3><span>{{ $d->direccion }}@if($d->referencia) · {{ $d->referencia }}@endif</span></div>
+        <div class="row address-row" style="box-shadow:none"><div class="info"><h3>{{ $d->alias }} @if($d->principal)<span class="tag ok">Principal</span>@endif</h3><span>{{ $d->direccion }}, {{ $d->ciudad }}@if($d->referencia) · {{ $d->referencia }}@endif</span></div>
+          <details class="address-edit"><summary>Editar</summary><form action="{{ route('account.addresses.update', $d) }}" method="POST">@csrf @method('PUT')
+            <div class="field"><label>Nombre</label><input class="input" name="alias" value="{{ $d->alias }}" required maxlength="40"></div>
+            <div class="two"><div class="field"><label>Ciudad</label><input class="input" name="ciudad" value="{{ $d->ciudad }}" required maxlength="60"></div><div class="field"><label>Dirección</label><input class="input" name="direccion" value="{{ $d->direccion }}" required maxlength="255"></div></div>
+            <div class="field"><label>Referencia</label><input class="input" name="referencia" value="{{ $d->referencia }}" maxlength="120"></div>
+            <button class="btn btn-block" type="submit">Guardar dirección</button>
+          </form></details>
           @unless($d->principal)<form action="{{ route('account.addresses.main', $d) }}" method="POST">@csrf @method('PATCH')<button class="btn btn-soft mini" type="submit">Principal</button></form>@endunless
           <form action="{{ route('account.addresses.destroy', $d) }}" method="POST">@csrf @method('DELETE')<button class="circle soft" type="submit" aria-label="Eliminar {{ $d->alias }}">{!! $m('trash') !!}</button></form></div>
       @empty
@@ -104,20 +110,20 @@
     <div class="modal-head"><h2>Métodos de pago</h2><button class="circle soft" data-close type="button" aria-label="Cerrar">{!! $m('x') !!}</button></div>
     <div class="list" style="margin-bottom:18px">
       @forelse($tarjetas as $t)
-        <div class="row" style="box-shadow:none"><span class="circle soft">{!! $m('card') !!}</span><div class="info"><h3>{{ $t->marca }} •••• {{ $t->ultimos4 }}</h3><span>{{ $t->titular }} · vence {{ $t->vence }}</span></div>
-          <form action="{{ route('account.cards.destroy', $t) }}" method="POST">@csrf @method('DELETE')<button class="circle soft" type="submit" aria-label="Eliminar tarjeta">{!! $m('trash') !!}</button></form></div>
+        <div class="row" style="box-shadow:none"><span class="circle soft">{!! $m('card') !!}</span><div class="info"><h3>{{ $t->marca }} •••• {{ $t->ultimos4 }}</h3><span>Vence {{ $t->mes_vencimiento && $t->ano_vencimiento ? sprintf('%02d/%04d', $t->mes_vencimiento, $t->ano_vencimiento) : 'no disponible' }} @if($t->principal) · Principal @endif</span></div>
+          @if($paymentGatewayConfigured)<form action="{{ route('account.cards.destroy', $t) }}" method="POST">@csrf @method('DELETE')<button class="circle soft" type="submit" aria-label="Eliminar método de pago">{!! $m('trash') !!}</button></form>@endif</div>
       @empty
         <p class="page-sub">No tienes tarjetas guardadas.</p>
       @endforelse
     </div>
-    <form action="{{ route('account.cards.store') }}" method="POST"><strong style="display:block;margin-bottom:10px">Agregar tarjeta</strong>@csrf
-      <div class="field"><input class="input" name="titular" placeholder="Nombre en la tarjeta" required maxlength="80"></div>
-      <div class="two"><div class="field"><select class="input" name="marca" required><option>Visa</option><option>Mastercard</option><option>American Express</option><option>Otra</option></select></div>
-        <div class="field"><input class="input" name="ultimos4" placeholder="Últimos 4 dígitos" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></div></div>
-      <div class="field"><input class="input" name="vence" placeholder="Vence (MM/AA)" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxlength="5" required></div>
-      <p class="page-sub" style="font-size:12px">Solo guardamos la marca y los últimos 4 dígitos. El cobro real lo hará una pasarela de pagos.</p>
-      <button class="btn btn-block" type="submit">Guardar tarjeta</button>
-    </form>
+    @if($paymentGatewayConfigured)
+      <form action="{{ route('account.cards.store') }}" method="POST">@csrf
+        <p class="page-sub">La tarjeta se registrará en la página segura del proveedor. PANIA no recibe el número completo ni el CVV.</p>
+        <button class="btn btn-block" type="submit">Agregar método de pago seguro</button>
+      </form>
+    @else
+      <p class="page-sub">No hay una pasarela de pago configurada. No introduzcas aquí datos de tarjeta; PANIA no almacena números completos ni CVV.</p>
+    @endif
   </div></div>
 
   <div class="modal" hidden id="modal-facturacion" role="dialog" aria-modal="true" tabindex="-1"><div class="modal-box">

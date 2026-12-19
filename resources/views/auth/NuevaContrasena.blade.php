@@ -10,7 +10,7 @@
 @section('content')
 <div class="auth-page panel-right">
   <aside class="auth-panel" aria-label="Presentación de DAS">
-    <div class="img-slot panel-img"><img class="slot-img" src="{{ asset('assets/images/general/login-panel.jpg') }}" alt=""></div>
+    <div class="img-slot panel-img"></div>
     <div class="panel-content">
       <div class="panel-brand"><strong>DAS</strong><span>PANADERÍA</span></div>
       <h2>Casi listo</h2>
@@ -21,7 +21,7 @@
   <main class="auth-main">
     <div class="auth-top"><a class="back-link" href="{{ route('login') }}">← Volver a iniciar sesión</a></div>
     <section class="auth-card">
-      <div class="m-hero small"><div class="img-slot"><img class="slot-img" src="{{ asset('assets/images/general/login-celular.jpg') }}" alt=""></div></div>
+      <div class="m-hero small"><div class="img-slot"></div></div>
       <h1 class="auth-title">Crea tu nueva contraseña</h1>
       <p class="auth-sub">Después podrás iniciar sesión con ella.</p>
 

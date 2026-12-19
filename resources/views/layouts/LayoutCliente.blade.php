@@ -20,6 +20,7 @@
     'favorites' => '_FavoritosCliente.css',
     'offers' => '_OfertasCliente.css',
     'account' => '_CuentaCliente.css',
+    'wallet' => '_CuentaCliente.css',
     'orders' => '_PedidosCliente.css',
     'reservations' => '_ReservacionesCliente.css',
   ])
@@ -37,15 +38,23 @@
     @yield('content')
   </main>
 
-  @include('components.ModalReservacion')
+  @if($clientPage === 'reservations' && ($reservationsEnabled ?? false))
+    @include('components.ModalReservacion')
+  @endif
 
   @php($clientScripts = [
     'account' => '_CuentaCliente.js',
     'cart' => '_CarritoCliente.js',
     'favorites' => '_FavoritosCliente.js',
+    'home' => 'DashboardClienteCarousel.js',
+    'offers' => 'OfertasCliente.js',
   ])
   @if(isset($clientScripts[$clientPage]) && file_exists(public_path('assets/js/Client/'.$clientScripts[$clientPage])))
     <script src="{{ asset('assets/js/Client/'.$clientScripts[$clientPage]) }}" defer></script>
+  @endif
+  @if($clientPage === 'reservations' && ($reservationsEnabled ?? false))
+    <script src="{{ asset('assets/js/components/_Modales.js') }}" defer></script>
+    <script src="{{ asset('assets/js/Client/_ReservacionesCliente.js') }}" defer></script>
   @endif
   @stack('scripts')
 </body>

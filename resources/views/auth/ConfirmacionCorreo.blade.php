@@ -10,7 +10,7 @@
 @section('content')
 <div class="auth-page">
   <aside class="auth-panel" aria-label="Presentación de DAS">
-    <div class="img-slot panel-img"><img class="slot-img" src="{{ asset('assets/images/general/registro-panel.jpg') }}" alt=""></div>
+    <div class="img-slot panel-img"></div>
     <div class="panel-content">
       <div class="panel-brand"><strong>DAS</strong><span>PANADERÍA</span></div>
       <h2>¡Bienvenido a DAS!</h2>
@@ -26,7 +26,7 @@
   <main class="auth-main">
     <div class="auth-top"><a class="back-link" href="{{ route('home') }}">← Volver al sitio</a></div>
     <section class="auth-card" style="text-align:center">
-      <div class="m-hero small"><div class="img-slot"><img class="slot-img" src="{{ asset('assets/images/general/registro-celular.jpg') }}" alt=""></div></div>
+      <div class="m-hero small"><div class="img-slot"></div></div>
       <div class="seg-progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
       <h1 class="auth-title">¡Tu cuenta está lista!</h1>
       <p class="auth-sub">Gracias por confirmar tu correo. El pan de siempre te está esperando.</p>

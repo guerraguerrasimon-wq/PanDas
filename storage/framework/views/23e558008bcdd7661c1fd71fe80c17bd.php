@@ -2,11 +2,7 @@
 <?php $modo = $modo ?? 'cliente'; $favoriteIds = $favoriteIds ?? []; ?>
 <article class="prod">
 <div class="pic">
-    <?php if($product->imagen_url): ?>
-    <img src="<?php echo e($product->imagen_url); ?>" alt="<?php echo e($product->nombre); ?>" loading="lazy" onerror="this.style.display='none'">
-    <?php else: ?>
-    <?php echo $__env->make('components.Icono', ['n' => 'bread'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
-    <?php endif; ?>
+    <?php echo $__env->make('components.ImagenProducto', ['product' => $product], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
     <?php if($product->categoria): ?><span class="tag glass"><?php echo e($product->categoria->nombre); ?></span><?php endif; ?>
 </div>
 

@@ -14,7 +14,6 @@
     <small class="p-muted">Elaborado cada mañana, aquí en nuestro obrador.</small>
     </div>
     <div class="p-photo">
-    <img src="<?php echo e(asset('assets/images/presentation/hogaza-masa-madre.jpg')); ?>" alt="Hogaza de masa madre recién horneada">
     <div class="p-float">
         <div><small>La firma de la casa</small><strong>Hogaza de masa madre</strong><div class="p-muted" style="font-size:12px">Corteza crujiente, interior de otro mundo.</div></div>
         <a class="p-circle" href="<?php echo e(route('catalog.index')); ?>" aria-label="Ver catálogo"><?php echo $__env->make('components.Icono', ['n' => 'arrow'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></a>
@@ -47,7 +46,7 @@
     <?php $__empty_1 = true; $__currentLoopData = $destacados; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $p): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
         <article class="p-prod">
         <div class="pic">
-            <?php if($p->imagen_url): ?><img src="<?php echo e($p->imagen_url); ?>" alt="<?php echo e($p->nombre); ?>" loading="lazy" onerror="this.style.display='none'"><?php endif; ?>
+            <?php echo $__env->make('components.ImagenProducto', ['product' => $p], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
             <?php if($p->categoria): ?><span class="p-pill"><?php echo e($p->categoria->nombre); ?></span><?php endif; ?>
         </div>
         <h3><?php echo e($p->nombre); ?></h3>
@@ -62,7 +61,7 @@
 </section>
 
 <section class="p-section p-split">
-    <div class="p-photo"><img src="<?php echo e(asset('assets/images/presentation/obrador.jpg')); ?>" alt="Manos amasando en el obrador"></div>
+    <div class="p-photo"></div>
     <div class="p-card">
     <span class="p-eyebrow">Dentro de DAS</span>
     <h2>Manos a la masa.<br>Corazón en el barrio.</h2>

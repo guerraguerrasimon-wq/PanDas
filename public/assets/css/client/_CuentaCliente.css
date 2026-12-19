@@ -114,3 +114,13 @@ body.account-modal-open{overflow:hidden}
   .modal-box{width:100%;max-height:92dvh;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0}
 }
 @media(max-width:420px){.modal-box .two{grid-template-columns:1fr}}
+
+.wallet-methods,.wallet-history{display:grid;gap:10px}
+.wallet-method,.wallet-payment{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.wallet-method .info,.wallet-payment .info{flex:1;min-width:0}
+.wallet-method h3,.wallet-payment h3{margin:0 0 3px;font-size:15px}
+.wallet-method p,.wallet-payment p,.wallet-payment small{display:block;margin:0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.wallet-payment>strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wallet-setup{margin-top:12px}
+.wallet-notice{margin:12px 0;padding:14px 16px;border-radius:16px;background:#f6ebd2;color:#6c4710;font-size:14px}
+@media(max-width:560px){.wallet-payment{flex-wrap:wrap}.wallet-payment>strong{width:100%;margin-left:58px}.wallet-method{flex-wrap:wrap}.wallet-method form{width:100%;margin-left:58px}}

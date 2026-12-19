@@ -32,6 +32,9 @@
             <span class="page-sub" style="margin:0 0 0 auto">{{ $o->creado_en ? $o->creado_en->translatedFormat('j M, H:i') : 'Fecha no disponible' }} · <strong style="color:var(--ink)">${{ number_format($o->total, 0, ',', '.') }}</strong></span>
           </summary>
           <div style="margin-top:14px;display:grid;gap:8px">
+            @if($o->pago)
+              <div class="page-sub" style="margin:0;font-size:13px">Pago: {{ $o->pago->estado === 'PENDIENTE' ? 'Pendiente para la entrega' : $o->pago->estado }} · {{ $o->pago->metodo === 'cash_on_delivery' ? 'Pago al recibir' : $o->pago->metodo }}</div>
+            @endif
             @foreach($o->items as $it)
               <div style="display:flex;justify-content:space-between;font-size:14px"><span>{{ $it->cantidad }} × {{ $it->product->nombre ?? 'Producto' }}</span><span>${{ number_format($it->cantidad * $it->precio_unitario, 0, ',', '.') }}</span></div>
             @endforeach

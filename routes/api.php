@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\ProductosApiController;
+use App\Http\Controllers\Api\PaymentWebhookController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,3 +21,7 @@ Route::middleware(['web', 'auth', 'administrador'])
         Route::patch('/{id}', 'update')->whereNumber('id')->name('patch');
         Route::delete('/{id}', 'destroy')->whereNumber('id')->name('destroy');
     });
+
+Route::post('/webhooks/payments/{provider}', [PaymentWebhookController::class, 'receive'])
+    ->middleware('throttle:60,1')
+    ->name('payments.webhook');

@@ -3,6 +3,11 @@
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
+use App\Models\CustomerAddress;
+use App\Models\CustomerPaymentMethod;
+use App\Models\Mesa;
+use App\Models\Reservacion;
+use App\Services\Payments\PaymentGatewayManager;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -10,7 +15,7 @@ use Illuminate\Support\Str;
 
 class PaginasClienteController extends Controller
 {
-    public function dashboard()
+    public function dashboard(PaymentGatewayManager $gateways)
     {
         $products = Schema::hasTable('productos') ? DB::table('productos') : null;
         if ($products) {
@@ -27,11 +32,25 @@ class PaginasClienteController extends Controller
         $cartCount = $cartTable ? (int) DB::table($cartTable)->where('usuario_id', auth()->id())->sum('cantidad') : 0;
         $favoriteIds = Schema::hasTable('favoritos')
             ? DB::table('favoritos')->where('usuario_id', auth()->id())->pluck('producto_id')->all() : [];
+        $proximaReserva = Schema::hasTable('reservaciones') && Schema::hasTable('mesas')
+            ? Reservacion::query()
+                ->with('mesa')
+                ->where('usuario_id', auth()->id())
+                ->whereIn('estado', [Reservacion::STATE_PENDING, Reservacion::STATE_CONFIRMED])
+                ->orderBy('fecha')
+                ->orderBy('hora')
+                ->get()
+                ->first(fn (Reservacion $reservation) => $reservation->startsAt()->isFuture())
+            : null;
 
         return view('client.pages.DashboardCliente', [
             'direccion' => null, 'cartCount' => $cartCount, 'cupon' => null,
-            'proximaReserva' => null, 'destacados' => $destacados,
-            'favoriteIds' => $favoriteIds, 'tarjetas' => collect(),
+            'proximaReserva' => $proximaReserva, 'destacados' => $destacados,
+            'favoriteIds' => $favoriteIds,
+            'tarjetas' => Schema::hasTable('metodos_pago_cliente')
+                ? CustomerPaymentMethod::query()->where('usuario_id', auth()->id())->where('estado', 'ACTIVO')->orderByDesc('principal')->get()
+                : collect(),
+            'paymentGatewayConfigured' => $gateways->isConfigured(),
         ]);
     }
 
@@ -52,7 +71,16 @@ class PaginasClienteController extends Controller
         }
 
         $total = $items->sum(fn ($item) => $item->cantidad * $item->product->precio_venta);
-        return view('client.pages.CarritoCliente', ['items' => $items, 'direcciones' => collect(), 'total' => $total]);
+        $direcciones = Schema::hasTable('direcciones_cliente')
+            ? CustomerAddress::query()->where('usuario_id', auth()->id())->orderByDesc('principal')->get()
+            : collect();
+        $checkoutKey = session('checkout_idempotency_key');
+        if (! is_string($checkoutKey) || ! Str::isUuid($checkoutKey)) {
+            $checkoutKey = (string) Str::uuid();
+            session()->put('checkout_idempotency_key', $checkoutKey);
+        }
+
+        return view('client.pages.CarritoCliente', compact('items', 'direcciones', 'total', 'checkoutKey'));
     }
 
     public function favorites()
@@ -76,9 +104,14 @@ class PaginasClienteController extends Controller
     {
         $orders = collect();
         if (Schema::hasTable('pedidos')) {
-            $orders = DB::table('pedidos')->where('usuario_id', auth()->id())->orderByDesc('id')->get()->map(function ($order) {
+            $orders = DB::table('pedidos')->where('usuario_id', auth()->id())->orderByDesc('id')->get();
+            $payments = Schema::hasTable('pagos_pedido')
+                ? DB::table('pagos_pedido')->whereIn('pedido_id', $orders->pluck('id'))->orderByDesc('id')->get()->groupBy('pedido_id')
+                : collect();
+            $orders = $orders->map(function ($order) use ($payments) {
                 $orderDate = $order->creado_en ?? $order->created_at ?? null;
                 $order->creado_en = $orderDate ? Carbon::parse($orderDate) : null;
+                $order->pago = $payments->get($order->id)?->first();
                 $order->items = Schema::hasTable('detalle_pedidos')
                     ? DB::table('detalle_pedidos')->where('pedido_id', $order->id)->get()->map(function ($item) {
                         $item->product = Schema::hasTable('productos') ? DB::table('productos')->where('id', $item->producto_id)->first() : null;
@@ -99,16 +132,28 @@ class PaginasClienteController extends Controller
     {
         $proximas = collect();
         $anteriores = collect();
-        if (Schema::hasTable('reservaciones')) {
-            $all = DB::table('reservaciones')->where('usuario_id', auth()->id())->orderBy('fecha')->get()->map(function ($reservation) {
-                $reservation->fecha = Carbon::parse($reservation->fecha);
-                return $reservation;
-            });
-            $proximas = $all->filter(fn ($r) => $r->fecha->gte(today()))->values();
-            $anteriores = $all->filter(fn ($r) => $r->fecha->lt(today()))->values();
+        $reservationsEnabled = Schema::hasTable('reservaciones') && Schema::hasTable('mesas');
+        $reservationTablesAvailable = $reservationsEnabled && Mesa::query()->where('activa', true)->exists();
+        if ($reservationsEnabled) {
+            $all = Reservacion::query()
+                ->with('mesa')
+                ->where('usuario_id', auth()->id())
+                ->orderBy('fecha')
+                ->orderBy('hora')
+                ->get();
+            $proximas = $all->filter(
+                fn (Reservacion $reservation) => $reservation->startsAt()->isFuture()
+                    && in_array($reservation->estado, [Reservacion::STATE_PENDING, Reservacion::STATE_CONFIRMED], true)
+            )->values();
+            $anteriores = $all->reject(fn (Reservacion $reservation) => $proximas->contains('id', $reservation->id))->values();
         }
 
-        return view('client.pages.ReservacionesCliente', compact('proximas', 'anteriores'));
+        return view('client.pages.ReservacionesCliente', compact(
+            'proximas',
+            'anteriores',
+            'reservationsEnabled',
+            'reservationTablesAvailable',
+        ));
     }
 
     public function offers()

@@ -19,7 +19,7 @@
           <span class="tag glass" style="width:fit-content"><?php echo e($texto($c)); ?></span>
           <h3 style="font-size:22px"><?php echo e($c->descripcion); ?></h3>
           <span style="opacity:.75;font-size:13px">Hasta el <?php echo e($c->vigente_hasta->translatedFormat('j \d\e F')); ?></span>
-          <button class="btn <?php echo e($loop->first ? 'btn-white' : 'btn-soft'); ?>" type="button" data-copy="<?php echo e($c->codigo); ?>"><?php echo e($c->codigo); ?></button>
+          <button class="btn <?php echo e($loop->first ? 'btn-white' : 'btn-soft'); ?>" type="button" data-copy="<?php echo e($c->codigo); ?>" aria-label="Copiar código <?php echo e($c->codigo); ?>"><?php echo e($c->codigo); ?></button>
         </div>
       <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
         <div class="empty" style="grid-column:1/-1"><span class="ico"><?php echo $__env->make('components.Icono', ['n' => 'ticket'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></span><h3>No hay cupones por ahora</h3>Vuelve pronto: siempre hay algo rico por llegar.</div>

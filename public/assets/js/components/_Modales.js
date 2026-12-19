@@ -3,61 +3,68 @@
   "use strict";
 
   let activeModal = null;
+  let activeTrigger = null;
 
-  function openModal(target) {
+  function resolveDialog(target) {
     const modal = typeof target === "string" ? document.querySelector(target) : target;
+    return modal instanceof HTMLDialogElement ? modal : null;
+  }
+
+  function openModal(target, trigger = null) {
+    const modal = resolveDialog(target);
     if (!modal) return;
-    if (activeModal && activeModal !== modal) closeModal(activeModal);
-    modal.hidden = false;
+    if (activeModal && activeModal !== modal && activeModal.open) activeModal.close();
     activeModal = modal;
-    document.body.style.overflow = "hidden";
-    const focusable = modal.querySelector("input, select, textarea, button, [href]");
-    if (focusable) focusable.focus();
+    activeTrigger = trigger;
+    if (!modal.open) modal.showModal();
+    document.body.classList.add("modal-open");
   }
 
-  function closeModal(target) {
-    const modal = target || activeModal;
-    if (!modal) return;
-    modal.hidden = true;
-    if (activeModal === modal) activeModal = null;
-    document.body.style.overflow = "";
+  function closeModal(target = activeModal) {
+    const modal = resolveDialog(target);
+    if (modal?.open) modal.close();
   }
 
-  /* Apertura de modales mediante [data-modal-open="#id"] */
-  document.addEventListener("click", (e) => {
-    const trigger = e.target.closest("[data-modal-open]");
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-modal-open]");
     if (trigger) {
-      e.preventDefault();
-      openModal(trigger.getAttribute("data-modal-open"));
+      event.preventDefault();
+      openModal(trigger.getAttribute("data-modal-open"), trigger);
       return;
     }
 
-    const closeBtn = e.target.closest("[data-modal-close], .modal-close");
-    if (closeBtn) {
-      e.preventDefault();
-      closeModal(closeBtn.closest(".modal-backdrop"));
+    const closeButton = event.target.closest("[data-modal-close], .modal-close");
+    if (closeButton) {
+      const modal = closeButton.closest("dialog");
+      if (modal?.open) {
+        event.preventDefault();
+        modal.close();
+      }
       return;
     }
 
-    if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
-      closeModal(e.target);
+    if (event.target === activeModal && activeModal?.open) {
+      activeModal.close();
       return;
     }
 
-    const soon = e.target.closest("[data-soon]");
+    const soon = event.target.closest("[data-soon]");
     if (soon) {
-      e.preventDefault();
+      event.preventDefault();
       if (typeof window.toast === "function") {
         window.toast(soon.getAttribute("data-soon"), { type: "ok" });
       }
     }
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && activeModal) {
-      closeModal(activeModal);
-    }
-  });
+  document.addEventListener("close", (event) => {
+    if (event.target !== activeModal) return;
+    document.body.classList.remove("modal-open");
+    const trigger = activeTrigger;
+    activeModal = null;
+    activeTrigger = null;
+    if (trigger?.isConnected) trigger.focus();
+  }, true);
 
   window.dasModal = { open: openModal, close: closeModal };
 })(window, document);

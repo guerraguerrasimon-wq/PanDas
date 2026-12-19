@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Mesa;
 use App\Models\Product;
+use App\Models\Reservacion;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -57,28 +59,33 @@ class PaginasAdministradorController extends Controller
     public function pedidos()
     {
         $pedidos = Schema::hasTable('pedidos') ? DB::table('pedidos')->orderByDesc(Schema::hasColumn('pedidos', 'creado_en') ? 'creado_en' : 'id')->get() : collect();
+        $payments = Schema::hasTable('pagos_pedido')
+            ? DB::table('pagos_pedido')->whereIn('pedido_id', $pedidos->pluck('id'))->orderByDesc('id')->get()->groupBy('pedido_id')
+            : collect();
         foreach ($pedidos as $pedido) {
             $user = isset($pedido->usuario_id) ? DB::table('usuarios')->where('id', $pedido->usuario_id)->first() : null;
             $pedido->cliente = trim(($user->nombres ?? '').' '.($user->apellidos ?? ''));
+            $pedido->pago = $payments->get($pedido->id)?->first();
         }
         return view('admin.pages.PedidosAdministrador', compact('pedidos'));
     }
 
     public function reservaciones()
     {
-        $reservas = Schema::hasTable('reservaciones') ? DB::table('reservaciones')->orderByDesc('fecha')->get() : collect();
-        foreach ($reservas as $reserva) {
-            $user = isset($reserva->usuario_id) ? DB::table('usuarios')->where('id', $reserva->usuario_id)->first() : null;
-            $reserva->cliente = trim(($user->nombres ?? '').' '.($user->apellidos ?? ''));
-        }
-        $mesas = Schema::hasTable('mesas') ? DB::table('mesas')->orderBy('nombre')->get() : collect();
-        return view('admin.pages.ReservacionesAdministrador', compact('reservas', 'mesas'));
+        $reservationsEnabled = Schema::hasTable('reservaciones') && Schema::hasTable('mesas');
+        $reservas = $reservationsEnabled
+            ? Reservacion::query()->with(['user', 'mesa'])->orderByDesc('fecha')->orderByDesc('hora')->get()
+            : collect();
+        $mesas = $reservationsEnabled ? Mesa::query()->orderBy('nombre')->get() : collect();
+
+        return view('admin.pages.ReservacionesAdministrador', compact('reservas', 'mesas', 'reservationsEnabled'));
     }
 
     public function mesas()
     {
-        $mesas = Schema::hasTable('mesas') ? DB::table('mesas')->orderBy('nombre')->get() : collect();
-        return view('admin.pages.MesasAdministrador', compact('mesas'));
+        $reservationsEnabled = Schema::hasTable('mesas') && Schema::hasTable('reservaciones');
+        $mesas = $reservationsEnabled ? Mesa::query()->orderBy('nombre')->get() : collect();
+        return view('admin.pages.MesasAdministrador', compact('mesas', 'reservationsEnabled'));
     }
 
     public function cupones()
