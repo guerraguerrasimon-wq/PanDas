@@ -33,8 +33,15 @@
       @forelse($proximas as $r)
         <div class="row">
           <div class="thumb" style="background:var(--olive);color:#fff;flex-direction:column;line-height:1.1"><strong style="font-size:22px">{{ $r->fecha->format('d') }}</strong><span style="font-size:11px">{{ $r->fecha->translatedFormat('M') }}</span></div>
-          <div class="info"><h3>{{ $r->fecha->isToday() ? 'Hoy' : ($r->fecha->isTomorrow() ? 'Mañana' : $r->fecha->translatedFormat('l')) }} · {{ substr($r->hora, 0, 5) }}</h3>
-            <span>Mesa {{ $r->mesa->nombre }} · {{ $r->personas }} personas@if($r->notas) · {{ $r->notas }}@endif</span></div>
+          <div class="info">
+            <h3>{{ $r->fecha->isToday() ? 'Hoy' : ($r->fecha->isTomorrow() ? 'Mañana' : $r->fecha->translatedFormat('l')) }} · {{ substr($r->hora, 0, 5) }}</h3>
+            <span>
+              Mesa {{ $r->mesa->nombre }} · {{ $r->personas }} personas
+              @if($r->notas)
+                · {{ $r->notas }}
+              @endif
+            </span>
+          </div>
           <span class="tag {{ $estados[$r->estado][1] }}">{{ $estados[$r->estado][0] }}</span>
           @if($r->canBeCancelled())
             <form action="{{ route('reservations.cancel', $r) }}" method="POST" onsubmit="return confirm('¿Cancelar esta reservación?')">@csrf @method('PATCH')<button class="btn btn-danger mini" type="submit">Cancelar</button></form>

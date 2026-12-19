@@ -36,6 +36,13 @@ class ReservationAndCheckoutTest extends TestCase
         ]);
         DB::purge('sqlite');
 
+        Schema::create('roles', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('nombre');
+        });
+        DB::table('roles')->insert(['id' => 1, 'nombre' => 'Administrador']);
+        DB::table('roles')->insert(['id' => 2, 'nombre' => 'Cliente']);
+
         Schema::create('usuarios', function (Blueprint $table) {
             $table->increments('id');
             $table->string('nombre_usuario')->nullable();
@@ -127,7 +134,7 @@ class ReservationAndCheckoutTest extends TestCase
             'usuario_id' => $user->id,
             'mesa_id' => $table->id,
             'fecha' => '2030-01-02',
-            'hora' => '07:30:00',
+            'hora' => '07:30',
             'duracion_minutos' => 60,
             'personas' => 2,
             'estado' => Reservacion::STATE_CONFIRMED,
@@ -141,6 +148,155 @@ class ReservationAndCheckoutTest extends TestCase
         $this->assertTrue($byTime['08:30']['available']);
         $this->assertTrue($byTime['19:00']['available']);
         $this->assertArrayNotHasKey('19:30', $byTime);
+    }
+
+    public function test_authenticated_client_can_render_reservations_page_without_configured_tables(): void
+    {
+        $this->actingAs($this->createUser())
+            ->get('/reservaciones')
+            ->assertOk()
+            ->assertSee('Reservaciones')
+            ->assertSee('Mesas en preparación');
+    }
+
+    public function test_authenticated_client_can_render_reservation_details_and_notes(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2030-01-02 06:00:00', 'America/Bogota'));
+        $user = $this->createUser();
+        $table = Mesa::query()->create(['nombre' => 'Mesa 1', 'capacidad' => 4, 'activa' => true]);
+        Reservacion::query()->create([
+            'usuario_id' => $user->id,
+            'mesa_id' => $table->id,
+            'fecha' => '2030-01-03',
+            'hora' => '10:00:00',
+            'duracion_minutos' => 60,
+            'personas' => 2,
+            'notas' => 'Cumpleaños',
+            'estado' => Reservacion::STATE_PENDING,
+        ]);
+
+        $this->actingAs($user)
+            ->get('/reservaciones')
+            ->assertOk()
+            ->assertSee('Mesa 1')
+            ->assertSee('Cumpleaños');
+    }
+
+    public function test_client_booking_persists_with_a_compatible_available_table(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2030-01-02 06:00:00', 'America/Bogota'));
+        $user = $this->createUser();
+        $table = Mesa::query()->create(['nombre' => 'Mesa 1', 'capacidad' => 4, 'activa' => true]);
+
+        $this->actingAs($user)
+            ->post('/reservaciones', [
+                'fecha' => '2030-01-02',
+                'hora' => '07:30',
+                'personas' => 3,
+                'notas' => 'Cumpleaños',
+            ])
+            ->assertRedirect(route('reservations.index'));
+
+        $this->assertDatabaseHas('reservaciones', [
+            'usuario_id' => $user->id,
+            'mesa_id' => $table->id,
+            'fecha' => '2030-01-02',
+            'hora' => '07:30',
+            'personas' => 3,
+            'estado' => Reservacion::STATE_PENDING,
+            'notas' => 'Cumpleaños',
+        ]);
+    }
+
+    public function test_client_booking_rejects_an_occupied_slot_on_the_server(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2030-01-02 06:00:00', 'America/Bogota'));
+        $user = $this->createUser();
+        $table = Mesa::query()->create(['nombre' => 'Mesa 1', 'capacidad' => 4, 'activa' => true]);
+        Reservacion::query()->create([
+            'usuario_id' => $user->id,
+            'mesa_id' => $table->id,
+            'fecha' => '2030-01-02',
+            'hora' => '07:30:00',
+            'duracion_minutos' => 60,
+            'personas' => 2,
+            'estado' => Reservacion::STATE_CONFIRMED,
+        ]);
+
+        $this->actingAs($user)
+            ->from('/reservaciones')
+            ->post('/reservaciones', [
+                'fecha' => '2030-01-02',
+                'hora' => '07:30',
+                'personas' => 2,
+            ])
+            ->assertRedirect('/reservaciones')
+            ->assertSessionHasErrors('hora');
+
+        $this->assertSame(1, Reservacion::query()->count());
+    }
+
+    public function test_client_can_cancel_own_upcoming_reservation(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2030-01-02 06:00:00', 'America/Bogota'));
+        $user = $this->createUser();
+        $table = Mesa::query()->create(['nombre' => 'Mesa 1', 'capacidad' => 4, 'activa' => true]);
+        $reservation = Reservacion::query()->create([
+            'usuario_id' => $user->id,
+            'mesa_id' => $table->id,
+            'fecha' => '2030-01-02',
+            'hora' => '07:30',
+            'duracion_minutos' => 60,
+            'personas' => 2,
+            'estado' => Reservacion::STATE_PENDING,
+        ]);
+
+        $this->actingAs($user)
+            ->patch('/reservaciones/'.$reservation->id)
+            ->assertSessionHas('ok');
+
+        $this->assertDatabaseHas('reservaciones', [
+            'id' => $reservation->id,
+            'estado' => Reservacion::STATE_CANCELLED,
+        ]);
+    }
+
+    public function test_admin_can_confirm_a_valid_reservation(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2030-01-02 06:00:00', 'America/Bogota'));
+        $client = $this->createUser();
+        $adminId = DB::table('usuarios')->insertGetId([
+            'nombre_usuario' => 'admin-test',
+            'nombres' => 'Admin',
+            'apellidos' => 'Prueba',
+            'correo' => 'admin@example.test',
+            'password_hash' => 'not-used',
+            'rol_id' => 1,
+            'activo' => true,
+        ]);
+        $admin = User::query()->findOrFail($adminId);
+        $table = Mesa::query()->create(['nombre' => 'Mesa 1', 'capacidad' => 4, 'activa' => true]);
+        $reservation = Reservacion::query()->create([
+            'usuario_id' => $client->id,
+            'mesa_id' => $table->id,
+            'fecha' => '2030-01-03',
+            'hora' => '10:00',
+            'duracion_minutos' => 60,
+            'personas' => 2,
+            'estado' => Reservacion::STATE_PENDING,
+        ]);
+
+        $this->actingAs($admin)
+            ->patch('/admin/reservaciones/'.$reservation->id, [
+                'mesa_id' => $table->id,
+                'estado' => Reservacion::STATE_CONFIRMED,
+            ])
+            ->assertSessionHas('ok');
+
+        $this->assertDatabaseHas('reservaciones', [
+            'id' => $reservation->id,
+            'estado' => Reservacion::STATE_CONFIRMED,
+        ]);
     }
 
     public function test_checkout_records_pending_order_and_decrements_stock_once(): void
@@ -331,6 +487,7 @@ class ReservationAndCheckoutTest extends TestCase
             'apellidos' => 'Prueba',
             'correo' => 'client'.$this->app->make('db')->table('usuarios')->count().'@example.test',
             'password_hash' => 'not-used',
+            'rol_id' => 2,
             'activo' => true,
         ]);
 
